@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Se usar este software, cite-o como abaixo."
+type: software
+title: "UniQDA: análise qualitativa por projectos no Obsidian"
+abstract: >
+  Complemento do Obsidian para análise qualitativa por projectos: esquema e
+  livros de códigos em Markdown, tabelas de registos, vistas de contagens,
+  continuidade, composição, rede e matriz, editor de projecto e linha de
+  comandos. Inclui um dossier de validação técnica em quatro camadas.
+authors:
+  - family-names: Alves
+    given-names: Miguel
+    affiliation: "Faculdade de Letras da Universidade de Coimbra"
+version: 0.1.0
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/AMDista/uniqda"
+keywords:
+  - qualitative data analysis
+  - QDA
+  - Obsidian
+  - Markdown
+  - REFI-QDA
+  - research software

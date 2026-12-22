@@ -1,0 +1,33 @@
+{
+  "title": "UniQDA: análise qualitativa por projectos no Obsidian",
+  "description": "<p>UniQDA é um complemento (plugin) do Obsidian para análise qualitativa por projectos. Cada projecto define o seu próprio esquema num <code>_projecto.md</code> (campos, papéis, hierarquias), livros de códigos em Markdown com hierarquia e definição operacional, e tabelas Markdown de registos (uma linha por unidade de registo). O plugin lê, valida e mostra esses dados numa vista de trabalho com contagens, continuidade, composição, rede e matriz, sem escrever nas tabelas.</p><p>Inclui um editor de projecto e uma linha de comandos (<code>uniqda validar</code>) para agentes e terminal.</p><p><strong>Validação técnica:</strong> o repositório contém um dossier em <code>validation/</code> com um projecto fictício, um oráculo independente em Python, uma folha de cálculo do LibreOffice com fórmulas auditáveis, confronto com o Taguette 1.5.3 e com o QualCoder 4.0 (QDPX validado contra o XSD do REFI-QDA), testes de robustez e idempotência, escala (6 000 registos) e regressão nos dados reais da tese com os totais publicados. Resultados em <code>validation/RELATORIO-VALIDACAO.md</code>.</p>",
+  "creators": [
+    {
+      "name": "Alves, Miguel",
+      "affiliation": "Faculdade de Letras da Universidade de Coimbra"
+    }
+  ],
+  "keywords": [
+    "qualitative data analysis",
+    "QDA",
+    "Obsidian",
+    "Markdown",
+    "REFI-QDA",
+    "research software",
+    "análise qualitativa",
+    "Filarmónicas"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "por",
+  "version": "0.1.0",
+  "publication_date": "2026-12-22",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AMDista/uniqda",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
