@@ -1,0 +1,18 @@
+{
+  "ferramenta": "QualCoder 4.0 — importador REFI-QDA (qualcoder/refi.py) em modo headless",
+  "qdpx": "validation/qdpx/vale_do_sado.qdpx",
+  "projecto": "validation/.tmp/qualcoder/projeto/vale_do_sado.qda",
+  "objetos": {
+    "fontes": 3,
+    "casos": 3,
+    "codigos": 11,
+    "categorias": 2,
+    "codificacoes": 32,
+    "textos_distintos_codificados": 16
+  },
+  "textos_exactos": true,
+  "valores_esperados": 31,
+  "iguais": 31,
+  "diferencas": [],
+  "csv": "validation/qualcoder/qualcoder_contagens.csv"
+}

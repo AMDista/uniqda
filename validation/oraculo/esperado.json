@@ -1,0 +1,599 @@
+{
+  "resumo": {
+    "registos": 16,
+    "peso": 36.5,
+    "casos": 3,
+    "tabelas": 3,
+    "ficheiros": 3,
+    "erros": 0,
+    "avisos": 2,
+    "texto": "Vale do Sado (fictício): 16 registos (peso 36.5), 3 casos, 3 tabelas em 3 ficheiros; 0 erros, 2 avisos."
+  },
+  "casos": [
+    "Aldeia Nova",
+    "Bairro Velho",
+    "Costa Prata"
+  ],
+  "contagens": {
+    "tema": {
+      "principal": {
+        "peso": {
+          "T": 33.5,
+          "E": 3.0
+        },
+        "linhas": {
+          "T": 13,
+          "E": 3
+        }
+      },
+      "detalhado": {
+        "peso": {
+          "T1": 15.0,
+          "T": 33.5,
+          "T1a": 3.0,
+          "E": 3.0,
+          "T3": 4.5,
+          "T2": 13.0,
+          "E1": 1.0
+        },
+        "linhas": {
+          "T1": 7,
+          "T": 13,
+          "T1a": 2,
+          "E": 3,
+          "T3": 2,
+          "T2": 3,
+          "E1": 1
+        }
+      }
+    },
+    "meio": {
+      "principal": {
+        "peso": {
+          "M": 25.5
+        },
+        "linhas": {
+          "M": 12
+        }
+      },
+      "detalhado": {
+        "peso": {
+          "M1": 17.5,
+          "M": 25.5,
+          "M2": 9.0,
+          "M3": 6.5
+        },
+        "linhas": {
+          "M1": 8,
+          "M": 12,
+          "M2": 5,
+          "M3": 3
+        }
+      }
+    }
+  },
+  "por_caso": {
+    "tema": {
+      "Aldeia Nova": {
+        "T1": 1,
+        "T1a": 1,
+        "E": 1,
+        "T": 1,
+        "T3": 1,
+        "T2": 2
+      },
+      "Bairro Velho": {
+        "T1": 2,
+        "T3": 1,
+        "E1": 1,
+        "T2": 1
+      },
+      "Costa Prata": {
+        "T1": 2,
+        "E": 1,
+        "T1a": 1
+      }
+    },
+    "meio": {
+      "Aldeia Nova": {
+        "M1": 4,
+        "M2": 2,
+        "M3": 1
+      },
+      "Bairro Velho": {
+        "M1": 3,
+        "M2": 2,
+        "M3": 1
+      },
+      "Costa Prata": {
+        "M3": 1,
+        "M2": 1,
+        "M1": 1
+      }
+    }
+  },
+  "por_caso_principal": {
+    "tema": {
+      "Aldeia Nova": {
+        "T": 6,
+        "E": 1
+      },
+      "Bairro Velho": {
+        "T": 4,
+        "E": 1
+      },
+      "Costa Prata": {
+        "T": 3,
+        "E": 1
+      }
+    },
+    "meio": {
+      "Aldeia Nova": {
+        "M": 5
+      },
+      "Bairro Velho": {
+        "M": 4
+      },
+      "Costa Prata": {
+        "M": 3
+      }
+    }
+  },
+  "continuidade": {
+    "tema": {
+      "principal": {
+        "periodos": [
+          "1880s",
+          "1890s",
+          "1900s",
+          "1910s",
+          "1920s",
+          "1930s",
+          "1940s",
+          "1950s"
+        ],
+        "casos": {
+          "Aldeia Nova": {
+            "chaves": [
+              "T"
+            ],
+            "celulas": {
+              "T": {
+                "1920s": 5.0,
+                "1950s": 1.0,
+                "1880s": 2.5,
+                "1900s": 8.0
+              }
+            },
+            "total": 16.5,
+            "semData": 1.0
+          },
+          "Bairro Velho": {
+            "chaves": [
+              "T",
+              "E"
+            ],
+            "celulas": {
+              "T": {
+                "1910s": 5.0,
+                "1920s": 1.0
+              },
+              "E": {
+                "1930s": 1.0
+              }
+            },
+            "total": 7.0,
+            "semData": 5.0
+          },
+          "Costa Prata": {
+            "chaves": [
+              "T",
+              "E"
+            ],
+            "celulas": {
+              "T": {
+                "1920s": 3.0,
+                "1910s": 3.0
+              },
+              "E": {
+                "1890s": 1.0
+              }
+            },
+            "total": 7.0,
+            "semData": 0.0
+          }
+        }
+      },
+      "detalhado": {
+        "periodos": [
+          "1880s",
+          "1890s",
+          "1900s",
+          "1910s",
+          "1920s",
+          "1930s",
+          "1940s",
+          "1950s"
+        ],
+        "casos": {
+          "Aldeia Nova": {
+            "chaves": [
+              "T2",
+              "T1",
+              "T3",
+              "T1a",
+              "T"
+            ],
+            "celulas": {
+              "T1": {
+                "1920s": 3.0
+              },
+              "T1a": {
+                "1920s": 2.0
+              },
+              "T": {
+                "1950s": 1.0
+              },
+              "T3": {
+                "1880s": 2.5
+              },
+              "T2": {
+                "1900s": 8.0
+              }
+            },
+            "total": 16.5,
+            "semData": 1.0
+          },
+          "Bairro Velho": {
+            "chaves": [
+              "T1",
+              "T3",
+              "E1"
+            ],
+            "celulas": {
+              "T1": {
+                "1910s": 3.0,
+                "1920s": 1.0
+              },
+              "T3": {
+                "1910s": 2.0
+              },
+              "E1": {
+                "1930s": 1.0
+              }
+            },
+            "total": 7.0,
+            "semData": 5.0
+          },
+          "Costa Prata": {
+            "chaves": [
+              "T1",
+              "E",
+              "T1a"
+            ],
+            "celulas": {
+              "T1": {
+                "1920s": 2.0,
+                "1910s": 3.0
+              },
+              "E": {
+                "1890s": 1.0
+              },
+              "T1a": {
+                "1920s": 1.0
+              }
+            },
+            "total": 7.0,
+            "semData": 0.0
+          }
+        }
+      }
+    }
+  },
+  "composicao": {
+    "tema": {
+      "principal": {
+        "periodos": [
+          "1880s",
+          "1890s",
+          "1900s",
+          "1910s",
+          "1920s",
+          "1930s",
+          "1940s",
+          "1950s"
+        ],
+        "chaves": [
+          "T",
+          "E"
+        ],
+        "casos": {
+          "Aldeia Nova": {
+            "celulas": {
+              "1920s": {
+                "T": 5.0
+              },
+              "1950s": {
+                "T": 1.0
+              },
+              "1880s": {
+                "T": 2.5
+              },
+              "1900s": {
+                "T": 8.0
+              }
+            },
+            "total": 16.5
+          },
+          "Bairro Velho": {
+            "celulas": {
+              "1910s": {
+                "T": 5.0
+              },
+              "1930s": {
+                "E": 1.0
+              },
+              "1920s": {
+                "T": 1.0
+              }
+            },
+            "total": 7.0
+          },
+          "Costa Prata": {
+            "celulas": {
+              "1920s": {
+                "T": 3.0
+              },
+              "1890s": {
+                "E": 1.0
+              },
+              "1910s": {
+                "T": 3.0
+              }
+            },
+            "total": 7.0
+          }
+        }
+      },
+      "detalhado": {
+        "periodos": [
+          "1880s",
+          "1890s",
+          "1900s",
+          "1910s",
+          "1920s",
+          "1930s",
+          "1940s",
+          "1950s"
+        ],
+        "chaves": [
+          "T",
+          "T1",
+          "T1a",
+          "T2",
+          "T3",
+          "E",
+          "E1"
+        ],
+        "casos": {
+          "Aldeia Nova": {
+            "celulas": {
+              "1920s": {
+                "T1": 3.0,
+                "T1a": 2.0
+              },
+              "1950s": {
+                "T": 1.0
+              },
+              "1880s": {
+                "T3": 2.5
+              },
+              "1900s": {
+                "T2": 8.0
+              }
+            },
+            "total": 16.5
+          },
+          "Bairro Velho": {
+            "celulas": {
+              "1910s": {
+                "T1": 3.0,
+                "T3": 2.0
+              },
+              "1930s": {
+                "E1": 1.0
+              },
+              "1920s": {
+                "T1": 1.0
+              }
+            },
+            "total": 7.0
+          },
+          "Costa Prata": {
+            "celulas": {
+              "1920s": {
+                "T1": 2.0,
+                "T1a": 1.0
+              },
+              "1890s": {
+                "E": 1.0
+              },
+              "1910s": {
+                "T1": 3.0
+              }
+            },
+            "total": 7.0
+          }
+        }
+      }
+    }
+  },
+  "rede": {
+    "nos": [
+      {
+        "codigo": "Aldeia Nova",
+        "peso": 17.5,
+        "emitido": 5.0,
+        "recebido": 4.0
+      },
+      {
+        "codigo": "Bairro Velho",
+        "peso": 12.0,
+        "emitido": 5.0,
+        "recebido": 5.0
+      },
+      {
+        "codigo": "Costa Prata",
+        "peso": 7.0,
+        "emitido": 2.0,
+        "recebido": 4.0
+      },
+      {
+        "codigo": "Fora do Vale",
+        "peso": 0.0,
+        "emitido": 1.0,
+        "recebido": 0.0
+      }
+    ],
+    "arestas": [
+      {
+        "de": "Bairro Velho",
+        "para": "Aldeia Nova",
+        "natureza": "instrumentos",
+        "peso": 3.0,
+        "linhas": 1
+      },
+      {
+        "de": "Aldeia Nova",
+        "para": "Bairro Velho",
+        "natureza": "instrumentos",
+        "peso": 3.0,
+        "linhas": 1
+      },
+      {
+        "de": "Aldeia Nova",
+        "para": "Costa Prata",
+        "natureza": "partituras",
+        "peso": 2.0,
+        "linhas": 1
+      },
+      {
+        "de": "Bairro Velho",
+        "para": "Costa Prata",
+        "natureza": "instrumentos",
+        "peso": 2.0,
+        "linhas": 1
+      },
+      {
+        "de": "Costa Prata",
+        "para": "Aldeia Nova",
+        "natureza": "partituras",
+        "peso": 1.0,
+        "linhas": 1
+      },
+      {
+        "de": "Fora do Vale",
+        "para": "Bairro Velho",
+        "natureza": "partituras",
+        "peso": 1.0,
+        "linhas": 1
+      },
+      {
+        "de": "Costa Prata",
+        "para": "Bairro Velho",
+        "natureza": "instrumentos",
+        "peso": 1.0,
+        "linhas": 1
+      }
+    ]
+  },
+  "matriz": {
+    "caso_tema_principal": {
+      "linhas": [
+        "Aldeia Nova",
+        "Bairro Velho",
+        "Costa Prata"
+      ],
+      "colunas": [
+        "T",
+        "E"
+      ],
+      "celulas": {
+        "Aldeia Nova>T": 16.5,
+        "Aldeia Nova>E": 1.0,
+        "Bairro Velho>T": 11.0,
+        "Bairro Velho>E": 1.0,
+        "Costa Prata>T": 6.0,
+        "Costa Prata>E": 1.0
+      },
+      "totalLinha": {
+        "Aldeia Nova": 17.5,
+        "Bairro Velho": 12.0,
+        "Costa Prata": 7.0
+      },
+      "totalColuna": {
+        "T": 33.5,
+        "E": 3.0
+      },
+      "maximo": 16.5,
+      "semCodigo": 0.0
+    },
+    "caso_tema_detalhado": {
+      "linhas": [
+        "Aldeia Nova",
+        "Bairro Velho",
+        "Costa Prata"
+      ],
+      "colunas": [
+        "T",
+        "T1",
+        "T1a",
+        "T2",
+        "T3",
+        "E",
+        "E1"
+      ],
+      "celulas": {
+        "Aldeia Nova>T1": 3.0,
+        "Aldeia Nova>T1a": 2.0,
+        "Aldeia Nova>E": 1.0,
+        "Aldeia Nova>T": 1.0,
+        "Aldeia Nova>T3": 2.5,
+        "Aldeia Nova>T2": 8.0,
+        "Bairro Velho>T1": 4.0,
+        "Bairro Velho>T3": 2.0,
+        "Bairro Velho>E1": 1.0,
+        "Bairro Velho>T2": 5.0,
+        "Costa Prata>T1": 5.0,
+        "Costa Prata>E": 1.0,
+        "Costa Prata>T1a": 1.0
+      },
+      "totalLinha": {
+        "Aldeia Nova": 17.5,
+        "Bairro Velho": 12.0,
+        "Costa Prata": 7.0
+      },
+      "totalColuna": {
+        "T1": 12.0,
+        "T1a": 3.0,
+        "E": 2.0,
+        "T": 1.0,
+        "T3": 4.5,
+        "T2": 13.0,
+        "E1": 1.0
+      },
+      "maximo": 8.0,
+      "semCodigo": 0.0
+    }
+  },
+  "avisos_esperados": [
+    {
+      "campo": "data",
+      "contem": "séc. XIX"
+    },
+    {
+      "campo": "rel",
+      "contem": "Fora do Vale"
+    }
+  ]
+}

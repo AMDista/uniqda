@@ -1,0 +1,11 @@
+{
+  "ferramenta": "Taguette 1.5.3 (servidor local, API HTTP, exportação CSV)",
+  "projecto": "1",
+  "documentos": 3,
+  "etiquetas": 11,
+  "marcacoes": 32,
+  "valores_esperados": 31,
+  "iguais": 31,
+  "diferencas": [],
+  "csv": "validation/taguette/taguette_highlights.csv"
+}

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="urn:QDA-XML:project:1.0" name="Vale do Sado (fictício) — UniQDA" origin="UniQDA 0.1.0 (validação)" creatingUserGUID="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+  <Users>
+    <User guid="29b62b9d-890e-57c5-a280-0353403cb406" name="UniQDA (validação)" />
+  </Users>
+  <CodeBook>
+    <Codes>
+      <Code guid="489b60eb-363c-5db9-883e-c99f55533ef6" name="Temas" isCodable="false">
+        <Description>Livro de códigos Temas</Description>
+        <Code guid="74a7cdcb-4818-59b0-ae9b-b5fbdb10261c" name="T" isCodable="true" color="#e6194b">
+          <Description>Tema musical — Música: concertos, ensaios e festas.</Description>
+          <Code guid="a84f8d56-7851-5432-b43d-8a6ee1f3fc62" name="T1" isCodable="true" color="#3cb44b">
+            <Description>Concerto — Concerto público da colectividade.</Description>
+            <Code guid="530162d2-fd89-5527-ac67-1fd634113d51" name="T1a" isCodable="true" color="#ffe119">
+              <Description>Concerto de Natal — Concerto celebrado no Natal.</Description>
+            </Code>
+          </Code>
+          <Code guid="c90c495a-40a3-5fcb-a540-f95c39348917" name="T2" isCodable="true" color="#4363d8">
+            <Description>Ensaio — Ensaio ordinário da banda.</Description>
+          </Code>
+          <Code guid="248b9395-e7e3-5c05-9ac9-2fefd9c3588d" name="T3" isCodable="true" color="#f58231">
+            <Description>Festa — Festa popular com música.</Description>
+          </Code>
+        </Code>
+        <Code guid="349fde34-5bc5-5050-8606-f1e090213060" name="E" isCodable="true" color="#911eb4">
+          <Description>Ensino — Ensino da música.</Description>
+          <Code guid="7d813465-7b6b-53b0-917a-58d6b1443c5c" name="E1" isCodable="true" color="#46f0f0">
+            <Description>Escola própria — Escola mantida pela colectividade.</Description>
+          </Code>
+        </Code>
+      </Code>
+      <Code guid="aee69552-faf4-5da9-83e4-987330a07fb2" name="Meios" isCodable="false">
+        <Description>Livro de códigos Meios</Description>
+        <Code guid="eecb70bd-f90a-5046-9a28-5531babd7ac9" name="M" isCodable="true" color="#f032e6">
+          <Description>Música — Qualquer formação musical.</Description>
+          <Code guid="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" name="M1" isCodable="true" color="#bcf60c">
+            <Description>Banda — Banda filarmónica.</Description>
+          </Code>
+          <Code guid="f70ecc98-4189-55a2-bb80-8a14596eefaa" name="M2" isCodable="true" color="#fabebe">
+            <Description>Coral — Coro.</Description>
+          </Code>
+          <Code guid="31ca3064-7aef-5cbc-afc4-a60e618d6986" name="M3" isCodable="true" color="#008080">
+            <Description>Orquestra — Orquestra.</Description>
+          </Code>
+        </Code>
+      </Code>
+    </Codes>
+  </CodeBook>
+  <Cases>
+    <Case guid="9e6aea59-8a11-5806-af61-134b0a35cbe9" name="Aldeia Nova">
+      <SourceRef targetGUID="6bcae173-33e4-5633-8972-2c1a2705a24c" />
+    </Case>
+    <Case guid="88b2f5ca-4774-5e90-8147-1a81e183187d" name="Bairro Velho">
+      <SourceRef targetGUID="d45e8854-6563-51ca-bd24-1e8d09e96748" />
+    </Case>
+    <Case guid="6f98f737-e29b-5ed1-b8bc-3ef51e9ee5aa" name="Costa Prata">
+      <SourceRef targetGUID="0da89178-b35b-5d2f-b8a4-9453fe031ed5" />
+    </Case>
+  </Cases>
+  <Sources>
+    <TextSource guid="6bcae173-33e4-5633-8972-2c1a2705a24c" name="Aldeia Nova" plainTextPath="internal://8c7739a7-bc9b-5790-bc53-a87e682824b5.txt" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+      <Description>Documento do caso Aldeia Nova (dados fictícios)</Description>
+      <PlainTextSelection guid="fe6c4dec-92a2-5cd4-a4b0-368ba02e5ca2" name="«Fundação da banda; dezasseis músicos.»" startPosition="0" endPosition="39" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="75cf7402-dc8b-51cd-8e88-fca2f43e6321" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="a84f8d56-7851-5432-b43d-8a6ee1f3fc62" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="1a1d5299-a2bf-53c3-b2ca-4c2cc888a6f2" name="«Fundação da banda; dezasseis músicos.»" startPosition="0" endPosition="39" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="6a845bbb-d2bb-5b87-9116-8f04ffbf6324" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="2753f38b-e074-5fa1-a04a-f133ff1e8957" name="«Concerto de Natal com coral e banda.»" startPosition="40" endPosition="78" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="43df62a5-caac-5a6b-aa71-fefdab0ae6d1" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="530162d2-fd89-5527-ac67-1fd634113d51" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="244c29a8-e57b-50a4-891b-a7411483bb91" name="«Concerto de Natal com coral e banda.»" startPosition="40" endPosition="78" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="dd70143b-6e4b-59e6-9a15-be4739ec7dce" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="be383c3d-b8eb-5d82-bafe-55d53016f3a2" name="«Concerto de Natal com coral e banda.»" startPosition="40" endPosition="78" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="45f758bd-debe-542b-a591-8477fcbf13c2" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="f70ecc98-4189-55a2-bb80-8a14596eefaa" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="573e3952-7d64-5a39-89ec-e9e327adf5f3" name="«Escola de música sem data legível.»" startPosition="79" endPosition="115" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="39001443-91c1-557b-b1ca-e72a2f0aeea6" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="349fde34-5bc5-5050-8606-f1e090213060" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="ecd9fd8c-bacc-5ef4-844d-08f25dc04f79" name="«Compra de partituras entre anos.»" startPosition="116" endPosition="150" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="01365707-b118-51e8-8fc8-370bffde0907" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="74a7cdcb-4818-59b0-ae9b-b5fbdb10261c" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="d2ed4c98-e273-554b-95bb-906ba9c34c69" name="«Compra de partituras entre anos.»" startPosition="116" endPosition="150" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="a15ceed7-7bbc-5e18-a29a-1773d26f2a89" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="f70ecc98-4189-55a2-bb80-8a14596eefaa" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="1d84e63a-1982-539c-9f22-e166866581db" name="«Festa antiquíssima; peso decimal.»" startPosition="151" endPosition="186" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="9adf539d-a25b-5ef5-8984-4acc4f0adb59" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="248b9395-e7e3-5c05-9ac9-2fefd9c3588d" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="fea2d412-c219-50c7-817b-3b351df2ffe5" name="«Festa antiquíssima; peso decimal.»" startPosition="151" endPosition="186" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="f76f20b4-edc3-5842-8733-02bc04d57cd6" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="f8e712c9-b542-51ac-bdf1-7108fd1b40c5" name="«Festa antiquíssima; peso decimal.»" startPosition="151" endPosition="186" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="a6fe8f6d-5b65-55cc-b4e2-5b4e078ce9f2" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="31ca3064-7aef-5cbc-afc4-a60e618d6986" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="4fc17efe-86c9-5c1e-b326-d5b420913571" name="«Ensaio único; sem meio indicado.»" startPosition="187" endPosition="221" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="2d13680a-4963-5bad-b7d4-db6ce6156323" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="c90c495a-40a3-5fcb-a540-f95c39348917" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="ba525498-ac30-5399-84ce-62386f04681e" name="«Auto-relação ignorada na rede.»" startPosition="222" endPosition="254" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="1cdba13e-4388-5832-a231-b25dcedc9809" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="c90c495a-40a3-5fcb-a540-f95c39348917" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="2f98784f-34c3-53ac-9833-2e5d03774f14" name="«Auto-relação ignorada na rede.»" startPosition="222" endPosition="254" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="cefb5625-f87e-5efe-84fb-8603df2c1785" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" />
+        </Coding>
+      </PlainTextSelection>
+    </TextSource>
+    <TextSource guid="d45e8854-6563-51ca-bd24-1e8d09e96748" name="Bairro Velho" plainTextPath="internal://ab30e866-a522-5c26-b52e-97976ad88095.txt" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+      <Description>Documento do caso Bairro Velho (dados fictícios)</Description>
+      <PlainTextSelection guid="20c373c1-3dff-57da-9a84-86d78b9482cf" name="«Empréstimo de instrumentos metálicos.»" startPosition="0" endPosition="39" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="a684d11c-8ae0-542a-869c-c30919c56e9e" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="a84f8d56-7851-5432-b43d-8a6ee1f3fc62" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="9534a4c9-2774-5c6d-9d86-731b29b3f97d" name="«Empréstimo de instrumentos metálicos.»" startPosition="0" endPosition="39" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="f41bdfbe-d79f-5f35-be49-f3ead4265ab6" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="b8e626e8-ff5f-5edf-bfd7-39ca2ad76e05" name="«Festa com coral e orquestra.»" startPosition="40" endPosition="70" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="117da24c-3d7d-5a28-a5e6-90405f00a7f8" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="248b9395-e7e3-5c05-9ac9-2fefd9c3588d" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="b6adb27f-9480-5936-87ab-438f4e49e4a6" name="«Festa com coral e orquestra.»" startPosition="40" endPosition="70" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="c1f900a2-3eca-5381-af80-0b5d60a47714" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="f70ecc98-4189-55a2-bb80-8a14596eefaa" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="efd13efa-6aed-5cfc-ad9a-151ae76fd8ef" name="«Festa com coral e orquestra.»" startPosition="40" endPosition="70" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="d2fc5119-b0a5-5cfb-9ac1-3bd6df50189d" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="31ca3064-7aef-5cbc-afc4-a60e618d6986" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="e8fbf7d0-82ca-5fd2-9a5b-3739621b60da" name="«Entidade externa ao projecto.»" startPosition="71" endPosition="102" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="5ddd861c-619d-5b2b-819d-4e8889320793" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="7d813465-7b6b-53b0-917a-58d6b1443c5c" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="da738497-c84f-5a9e-adfa-99a082caab4f" name="«Entidade externa ao projecto.»" startPosition="71" endPosition="102" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="2f23f7e2-c094-51e7-8853-d972ee3e2d6a" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="925bdd21-3fe0-5455-8b2c-1aff177c96b6" name="«Século escrito à mão; fora do eixo.»" startPosition="103" endPosition="140" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="dd8bccd3-a370-5a68-af30-5ba5dab0e410" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="c90c495a-40a3-5fcb-a540-f95c39348917" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="281fd7a8-b3e3-5692-968e-187a3ab3905e" name="«Peso vazio vale um.»" startPosition="141" endPosition="162" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="1202760a-89bb-5bf2-ad1b-9ed7c8352b75" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="a84f8d56-7851-5432-b43d-8a6ee1f3fc62" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="9a6df18c-8714-576e-9b0f-b84758d93fa6" name="«Peso vazio vale um.»" startPosition="141" endPosition="162" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="f26c2ffe-f4de-535c-a341-4056f753646c" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="6953602a-b77e-5dbd-ba2e-27ed4eeb6174" name="«Peso vazio vale um.»" startPosition="141" endPosition="162" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="3c74efda-ee6d-5529-9db5-0a90db0294d1" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="f70ecc98-4189-55a2-bb80-8a14596eefaa" />
+        </Coding>
+      </PlainTextSelection>
+    </TextSource>
+    <TextSource guid="0da89178-b35b-5d2f-b8a4-9453fe031ed5" name="Costa Prata" plainTextPath="internal://d2ced03a-fa3a-5fcb-b2ad-103397a2081b.txt" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+      <Description>Documento do caso Costa Prata (dados fictícios)</Description>
+      <PlainTextSelection guid="638e624c-222d-57c8-bbef-0d621c901acc" name="«Duas relações | um só registo.»" startPosition="0" endPosition="32" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="bdc72319-57c7-58a5-99d1-967e09ea5c90" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="a84f8d56-7851-5432-b43d-8a6ee1f3fc62" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="545ff490-574f-5074-aa29-ef363d91bafe" name="«Duas relações | um só registo.»" startPosition="0" endPosition="32" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="9f255a63-4187-5d3d-af2d-a2923380791f" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="31ca3064-7aef-5cbc-afc4-a60e618d6986" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="05b1dd15-4847-5615-8379-75099306c1c8" name="«Primeira escola própria.»" startPosition="33" endPosition="59" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="6c383edd-8982-5a20-a13a-036327c297a3" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="349fde34-5bc5-5050-8606-f1e090213060" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="2b913f0d-2191-5061-9cf2-716d14551ed3" name="«Código entre realces.»" startPosition="60" endPosition="83" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="813f275e-f4cb-597b-8fbe-2672c257a701" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="a84f8d56-7851-5432-b43d-8a6ee1f3fc62" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="09812683-4704-523b-b83b-028f39da1ea2" name="«Código entre realces.»" startPosition="60" endPosition="83" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="98c16a5f-76bf-5f25-9f03-b22d816b24b4" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="f70ecc98-4189-55a2-bb80-8a14596eefaa" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="7b5b5fb3-1815-5497-9caa-459d297e0465" name="«Auto-relação ignorada; tema detalhado.»" startPosition="84" endPosition="124" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="20cd4cd3-6fbc-50b4-9eaf-7b6e63dc5de1" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="530162d2-fd89-5527-ac67-1fd634113d51" />
+        </Coding>
+      </PlainTextSelection>
+      <PlainTextSelection guid="816ee973-1a86-5361-b3e3-202c3c8c7658" name="«Auto-relação ignorada; tema detalhado.»" startPosition="84" endPosition="124" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406" creationDateTime="2026-12-22T12:00:00Z">
+        <Coding guid="0a60487f-2977-5369-bfa1-7061c82f466e" creatingUser="29b62b9d-890e-57c5-a280-0353403cb406">
+          <CodeRef targetGUID="5ed99259-bc6f-573e-83ab-ee3aca6a72e1" />
+        </Coding>
+      </PlainTextSelection>
+    </TextSource>
+  </Sources>
+</Project>

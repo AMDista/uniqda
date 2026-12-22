@@ -1,0 +1,71 @@
+{
+  "data": "2026-12-22T16:10:04.867Z",
+  "fixture": "Vale_do_Sado",
+  "plugin": {
+    "registos": 16,
+    "erros": 0,
+    "avisos": 2,
+    "resumo": "Vale do Sado (fictício): 16 registos (peso 36.5), 3 casos, 3 tabelas em 3 ficheiros; 0 erros, 2 avisos."
+  },
+  "oraculo_python": {
+    "chaves": 204,
+    "iguais": 204,
+    "diferentes": [],
+    "ausentes": []
+  },
+  "oraculo_calc": {
+    "chaves": 159,
+    "iguais": 159,
+    "diferentes": []
+  },
+  "avisos": {
+    "esperados": 2,
+    "encontrados": [
+      {
+        "campo": "data",
+        "contem": "séc. XIX",
+        "encontrado": true
+      },
+      {
+        "campo": "rel",
+        "contem": "Fora do Vale",
+        "encontrado": true
+      }
+    ],
+    "faltam": []
+  },
+  "categorias": {
+    "composicao": {
+      "chaves": 33,
+      "iguais": 33
+    },
+    "contagens": {
+      "chaves": 28,
+      "iguais": 28
+    },
+    "continuidade": {
+      "chaves": 37,
+      "iguais": 37
+    },
+    "matriz": {
+      "chaves": 42,
+      "iguais": 42
+    },
+    "por_caso": {
+      "chaves": 22,
+      "iguais": 22
+    },
+    "por_caso_principal": {
+      "chaves": 9,
+      "iguais": 9
+    },
+    "rede": {
+      "chaves": 26,
+      "iguais": 26
+    },
+    "resumo": {
+      "chaves": 7,
+      "iguais": 7
+    }
+  }
+}

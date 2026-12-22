@@ -1,0 +1,19 @@
+node_modules/
+
+# Artefactos de build (npm run build)
+main.js
+scripts/uniqda.cjs
+
+# Estado local do plugin e do editor
+data.json
+*.bak_*
+
+# Validação: ambientes, ferramentas descarregadas e dados locais
+validation/.venv/
+validation/.tools/
+validation/.tmp/
+__pycache__/
+*.pyc
+
+.DS_Store
+*.log

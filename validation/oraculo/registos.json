@@ -1,0 +1,206 @@
+[
+  {
+    "caso": "Aldeia Nova",
+    "ficheiro": "Aldeia_Nova.md",
+    "tema": [
+      "T1"
+    ],
+    "meio": [
+      "M1"
+    ],
+    "nota": "«Fundação da banda; dezasseis músicos.»",
+    "peso": 3.0,
+    "periodo": "1920s"
+  },
+  {
+    "caso": "Aldeia Nova",
+    "ficheiro": "Aldeia_Nova.md",
+    "tema": [
+      "T1a"
+    ],
+    "meio": [
+      "M1",
+      "M2"
+    ],
+    "nota": "«Concerto de Natal com coral e banda.»",
+    "peso": 2.0,
+    "periodo": "1920s"
+  },
+  {
+    "caso": "Aldeia Nova",
+    "ficheiro": "Aldeia_Nova.md",
+    "tema": [
+      "E"
+    ],
+    "meio": [],
+    "nota": "«Escola de música sem data legível.»",
+    "peso": 1.0,
+    "periodo": null
+  },
+  {
+    "caso": "Aldeia Nova",
+    "ficheiro": "Aldeia_Nova.md",
+    "tema": [
+      "T"
+    ],
+    "meio": [
+      "M2"
+    ],
+    "nota": "«Compra de partituras entre anos.»",
+    "peso": 1.0,
+    "periodo": "1950s"
+  },
+  {
+    "caso": "Aldeia Nova",
+    "ficheiro": "Aldeia_Nova.md",
+    "tema": [
+      "T3"
+    ],
+    "meio": [
+      "M1",
+      "M3"
+    ],
+    "nota": "«Festa antiquíssima; peso decimal.»",
+    "peso": 2.5,
+    "periodo": "1880s"
+  },
+  {
+    "caso": "Aldeia Nova",
+    "ficheiro": "Aldeia_Nova.md",
+    "tema": [
+      "T2"
+    ],
+    "meio": [],
+    "nota": "«Ensaio único; sem meio indicado.»",
+    "peso": 4.0,
+    "periodo": "1900s"
+  },
+  {
+    "caso": "Aldeia Nova",
+    "ficheiro": "Aldeia_Nova.md",
+    "tema": [
+      "T2"
+    ],
+    "meio": [
+      "M1"
+    ],
+    "nota": "«Auto-relação ignorada na rede.»",
+    "peso": 4.0,
+    "periodo": "1900s"
+  },
+  {
+    "caso": "Bairro Velho",
+    "ficheiro": "Bairro_Velho.md",
+    "tema": [
+      "T1"
+    ],
+    "meio": [
+      "M1"
+    ],
+    "nota": "«Empréstimo de instrumentos metálicos.»",
+    "peso": 3.0,
+    "periodo": "1910s"
+  },
+  {
+    "caso": "Bairro Velho",
+    "ficheiro": "Bairro_Velho.md",
+    "tema": [
+      "T3"
+    ],
+    "meio": [
+      "M2",
+      "M3"
+    ],
+    "nota": "«Festa com coral e orquestra.»",
+    "peso": 2.0,
+    "periodo": "1910s"
+  },
+  {
+    "caso": "Bairro Velho",
+    "ficheiro": "Bairro_Velho.md",
+    "tema": [
+      "E1"
+    ],
+    "meio": [
+      "M1"
+    ],
+    "nota": "«Entidade externa ao projecto.»",
+    "peso": 1.0,
+    "periodo": "1930s"
+  },
+  {
+    "caso": "Bairro Velho",
+    "ficheiro": "Bairro_Velho.md",
+    "tema": [
+      "T2"
+    ],
+    "meio": [],
+    "nota": "«Século escrito à mão; fora do eixo.»",
+    "peso": 5.0,
+    "periodo": null
+  },
+  {
+    "caso": "Bairro Velho",
+    "ficheiro": "Bairro_Velho.md",
+    "tema": [
+      "T1"
+    ],
+    "meio": [
+      "M1",
+      "M2"
+    ],
+    "nota": "«Peso vazio vale um.»",
+    "peso": 1.0,
+    "periodo": "1920s"
+  },
+  {
+    "caso": "Costa Prata",
+    "ficheiro": "Costa_Prata.md",
+    "tema": [
+      "T1"
+    ],
+    "meio": [
+      "M3"
+    ],
+    "nota": "«Duas relações | um só registo.»",
+    "peso": 2.0,
+    "periodo": "1920s"
+  },
+  {
+    "caso": "Costa Prata",
+    "ficheiro": "Costa_Prata.md",
+    "tema": [
+      "E"
+    ],
+    "meio": [],
+    "nota": "«Primeira escola própria.»",
+    "peso": 1.0,
+    "periodo": "1890s"
+  },
+  {
+    "caso": "Costa Prata",
+    "ficheiro": "Costa_Prata.md",
+    "tema": [
+      "T1"
+    ],
+    "meio": [
+      "M2"
+    ],
+    "nota": "«Código entre realces.»",
+    "peso": 3.0,
+    "periodo": "1910s"
+  },
+  {
+    "caso": "Costa Prata",
+    "ficheiro": "Costa_Prata.md",
+    "tema": [
+      "T1a"
+    ],
+    "meio": [
+      "M1"
+    ],
+    "nota": "«Auto-relação ignorada; tema detalhado.»",
+    "peso": 1.0,
+    "periodo": "1920s"
+  }
+]

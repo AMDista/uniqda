@@ -1,0 +1,10 @@
+{
+	"id": "uniqda",
+	"name": "UniQDA",
+	"version": "0.1.0",
+	"minAppVersion": "1.4.0",
+	"description": "Análise qualitativa por projectos: esquema, livros de códigos e tabelas Markdown definidos por projecto, com vista de trabalho, gráficos e validação para agentes.",
+	"author": "Miguel Alves",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}

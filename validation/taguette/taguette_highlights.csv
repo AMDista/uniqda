@@ -1,0 +1,33 @@
+id,document,tag,content
+1,Aldeia Nova,T1,«Fundação da banda; dezasseis músicos.»
+2,Aldeia Nova,M1,«Fundação da banda; dezasseis músicos.»
+3,Aldeia Nova,T1a,«Concerto de Natal com coral e banda.»
+4,Aldeia Nova,M1,«Concerto de Natal com coral e banda.»
+5,Aldeia Nova,M2,«Concerto de Natal com coral e banda.»
+6,Aldeia Nova,E,«Escola de música sem data legível.»
+7,Aldeia Nova,T,«Compra de partituras entre anos.»
+8,Aldeia Nova,M2,«Compra de partituras entre anos.»
+9,Aldeia Nova,T3,«Festa antiquíssima; peso decimal.»
+10,Aldeia Nova,M1,«Festa antiquíssima; peso decimal.»
+11,Aldeia Nova,M3,«Festa antiquíssima; peso decimal.»
+12,Aldeia Nova,T2,«Ensaio único; sem meio indicado.»
+13,Aldeia Nova,T2,«Auto-relação ignorada na rede.»
+14,Aldeia Nova,M1,«Auto-relação ignorada na rede.»
+15,Bairro Velho,T1,«Empréstimo de instrumentos metálicos.»
+16,Bairro Velho,M1,«Empréstimo de instrumentos metálicos.»
+17,Bairro Velho,T3,«Festa com coral e orquestra.»
+18,Bairro Velho,M2,«Festa com coral e orquestra.»
+19,Bairro Velho,M3,«Festa com coral e orquestra.»
+20,Bairro Velho,E1,«Entidade externa ao projecto.»
+21,Bairro Velho,M1,«Entidade externa ao projecto.»
+22,Bairro Velho,T2,«Século escrito à mão; fora do eixo.»
+23,Bairro Velho,T1,«Peso vazio vale um.»
+24,Bairro Velho,M1,«Peso vazio vale um.»
+25,Bairro Velho,M2,«Peso vazio vale um.»
+26,Costa Prata,T1,«Duas relações | um só registo.»
+27,Costa Prata,M3,«Duas relações | um só registo.»
+28,Costa Prata,E,«Primeira escola própria.»
+29,Costa Prata,T1,«Código entre realces.»
+30,Costa Prata,M2,«Código entre realces.»
+31,Costa Prata,T1a,«Auto-relação ignorada; tema detalhado.»
+32,Costa Prata,M1,«Auto-relação ignorada; tema detalhado.»

@@ -1,0 +1,37 @@
+{
+  "entradas_invalidas": {
+    "ok": 21,
+    "falhas": []
+  },
+  "ficheiros": {
+    "ok": 4,
+    "falhas": []
+  },
+  "leitura": {
+    "ficheiros": 7,
+    "hashes_iguais": true,
+    "alterados": []
+  },
+  "idempotencia": {
+    "ok": 2,
+    "falhas": [],
+    "esquema_estavel": true,
+    "comentario_e_corpo_conservados": true,
+    "dados_iguais_depois_de_reescrever": true,
+    "livro_estavel": true,
+    "texto_do_livro_conservado": true,
+    "registos": 3
+  },
+  "escala": {
+    "ok": 1,
+    "falhas": [],
+    "registos": 6000,
+    "peso_total": 23980,
+    "erros": 0,
+    "avisos": 0,
+    "resumo_cli": "Escala: 6000 registos (peso 23980), 4 casos, 4 tabelas em 4 ficheiros; 0 erros, 0 avisos.",
+    "validar_cli_segundos": 0.289,
+    "carregar_e_vistas_segundos": 0.141
+  },
+  "data": "2026-12-22T16:10:05.524Z"
+}

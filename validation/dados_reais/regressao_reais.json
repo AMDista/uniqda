@@ -1,0 +1,236 @@
+{
+  "vault": "/home/miguel/Nextcloud/Vault",
+  "projectos": {
+    "actividades": {
+      "caminho": "Doutoramento/UniQDA_actividades",
+      "resumo": "Actividades das colectividades: 1325 registos (peso 1617), 14 casos, 14 tabelas em 14 ficheiros; 0 erros, 5 avisos.",
+      "registos": 1325,
+      "peso": 1617.0,
+      "casos": 14,
+      "erros": 0,
+      "avisos": 5,
+      "avisos_por_campo": {
+        "data": 1,
+        "relacao": 4
+      },
+      "exit": 0
+    },
+    "entrevistas": {
+      "caminho": "Doutoramento/UniQDA_entrevistas",
+      "resumo": "Entrevistas — análise de conteúdo: 309 registos (peso 309), 2 casos, 2 tabelas em 2 ficheiros; 0 erros, 0 avisos.",
+      "registos": 309,
+      "peso": 309.0,
+      "casos": 2,
+      "erros": 0,
+      "avisos": 0,
+      "avisos_por_campo": {},
+      "exit": 0
+    },
+    "libretos": {
+      "caminho": "Doutoramento/UniQDA_libretos",
+      "resumo": "Libretos e letras — análise de conteúdo: 168 registos (peso 168), 5 casos, 5 tabelas em 5 ficheiros; 0 erros, 0 avisos.",
+      "registos": 168,
+      "peso": 168.0,
+      "casos": 5,
+      "erros": 0,
+      "avisos": 0,
+      "avisos_por_campo": {},
+      "exit": 0
+    }
+  },
+  "publicados": {
+    "macros_cap4": {
+      "totalLinhas": 1860,
+      "totalOcorr": 2152,
+      "totalCasas": 14,
+      "numNOR": 755,
+      "numEXN": 326,
+      "numREC": 244,
+      "numINS": 535,
+      "pcNOR": 41,
+      "pcEXN": 18,
+      "pcREC": 13,
+      "pcINS": 29,
+      "anoInicial": 1842,
+      "anoFinal": 2024,
+      "numPalco": 436,
+      "numFesta": 399,
+      "numRitual": 263,
+      "numMusica": 139,
+      "numFormacao": 28,
+      "numMobilidade": 52,
+      "numDesporto": 8,
+      "numInstitucional": 535,
+      "pPalco": 23,
+      "pFesta": 21,
+      "pRitual": 14,
+      "pMusica": 7,
+      "pInstitucional": 29,
+      "palcoEXN": 246,
+      "palcoNOR": 129,
+      "palcoREC": 61,
+      "festaREC": 147,
+      "festaNOR": 202,
+      "ritualNOR": 253,
+      "musicaNOR": 119,
+      "formREC": 28,
+      "mobNOR": 46,
+      "numEntrevUnidades": 309,
+      "CruzLigacoes": 130,
+      "CruzParaCasas": 108,
+      "CruzParaOutras": 22,
+      "CruzMusicos": 56,
+      "CruzEspaco": 38,
+      "CruzPromocao": 21,
+      "CruzTexto": 12,
+      "CruzMaestro": 3,
+      "CruzParMaisForte": 39,
+      "CruzGirqSFQ": 29,
+      "CruzSFQGirq": 10,
+      "CruzQCSBUA": 11,
+      "CruzQCSFQ": 9,
+      "CruzOitenta": 28,
+      "CruzMusEsp": 94,
+      "pCruzMusEsp": 72,
+      "CruzTrinta": 17,
+      "CruzCinquenta": 19,
+      "CruzSetenta": 24
+    },
+    "tabelas_actividades": {
+      "principais": 1325,
+      "ins": 535
+    },
+    "anexo_j_libretos": 168
+  },
+  "verificacoes": [
+    {
+      "nome": "actividades: 0 erros",
+      "esperado": 0,
+      "obtido": 0,
+      "ok": true
+    },
+    {
+      "nome": "actividades: CLI exit 0",
+      "esperado": 0,
+      "obtido": 0,
+      "ok": true
+    },
+    {
+      "nome": "entrevistas: 0 erros",
+      "esperado": 0,
+      "obtido": 0,
+      "ok": true
+    },
+    {
+      "nome": "entrevistas: CLI exit 0",
+      "esperado": 0,
+      "obtido": 0,
+      "ok": true
+    },
+    {
+      "nome": "libretos: 0 erros",
+      "esperado": 0,
+      "obtido": 0,
+      "ok": true
+    },
+    {
+      "nome": "libretos: CLI exit 0",
+      "esperado": 0,
+      "obtido": 0,
+      "ok": true
+    },
+    {
+      "nome": "actividades: linhas da tabela principal",
+      "esperado": 1325,
+      "obtido": 1325,
+      "ok": true
+    },
+    {
+      "nome": "actividades: linhas da tabela INS",
+      "esperado": 535,
+      "obtido": 535,
+      "ok": true
+    },
+    {
+      "nome": "actividades: registos do projecto = tabela principal",
+      "esperado": 1325,
+      "obtido": 1325,
+      "ok": true
+    },
+    {
+      "nome": "actividades: peso do projecto = ocorrências das tabelas principais (publicado − INS)",
+      "esperado": 1617,
+      "obtido": 1617,
+      "ok": true
+    },
+    {
+      "nome": "actividades: publicado dtotalLinhas = principal + INS",
+      "esperado": 1860,
+      "obtido": 1860,
+      "ok": true
+    },
+    {
+      "nome": "actividades: publicado dtotalCasas",
+      "esperado": 14,
+      "obtido": 14,
+      "ok": true
+    },
+    {
+      "nome": "actividades: 14 casos",
+      "esperado": 14,
+      "obtido": 14,
+      "ok": true
+    },
+    {
+      "nome": "actividades: avisos esperados (1 data + 4 relações externas)",
+      "esperado": {
+        "data": 1,
+        "relacao": 4
+      },
+      "obtido": {
+        "data": 1,
+        "relacao": 4
+      },
+      "ok": true
+    },
+    {
+      "nome": "entrevistas: unidades = publicado dnumEntrevUnidades",
+      "esperado": 309,
+      "obtido": 309,
+      "ok": true
+    },
+    {
+      "nome": "entrevistas: 309 unidades, 0 avisos",
+      "esperado": [
+        309,
+        0
+      ],
+      "obtido": [
+        309,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "nome": "libretos: 168 unidades, 5 obras, 0 avisos",
+      "esperado": [
+        168,
+        5,
+        0
+      ],
+      "obtido": [
+        168,
+        5,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "nome": "libretos: unidades = Anexo J",
+      "esperado": 168,
+      "obtido": 168,
+      "ok": true
+    }
+  ],
+  "falhas": []
+}
