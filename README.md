@@ -1,5 +1,7 @@
 # UniQDA
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25535854.svg)](https://doi.org/10.5281/zenodo.25535854)
+
 Análise qualitativa por projectos, no Obsidian. Cada projecto define o seu próprio esquema
 (campos), os seus livros de códigos e as suas tabelas Markdown. O plugin lê-os, valida-os e
 mostra-os numa vista de trabalho.
