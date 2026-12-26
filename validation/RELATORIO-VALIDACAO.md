@@ -205,14 +205,46 @@ Confronto com os números publicados (macros de `cap4_dados.tex` e Anexo J):
 
 Resultado: **18 verificações, 18 conformes**, 0 divergências.
 
-## 6. Âmbito não coberto
+## 6. Camada 5 — sobreposição e acordo por passagem
 
-1. **Interface no Obsidian** — comportamento das vistas e do editor dentro da aplicação, coberto
-   por testes de DOM simulados (linkedom) e por verificação manual; não há teste automático que
-   abra o Obsidian. O que os botões escrevem é o mesmo `nucleo.ts` validado nas camadas 1–3.
-2. **Intercâmbio bidirecional QDPX** — o UniQDA exporta para QDPX através de um script de validação
-   (`validation/qdpx/`), não integrado no plugin, e ainda não importa QDPX; o padrão validado é
-   UniQDA → QDPX → QualCoder.
+A matriz de sobreposição foi confrontada com um oráculo em Python e com a classe de co-ocorrência do QualCoder 4.0,
+em três conjuntos reais (488, 1 305 e 1 338 passagens): 0 diferenças. O acordo por passagem foi confrontado com um
+oráculo em Python que conta por conjuntos de caracteres: 0 diferenças em 90 comparações dos libretos e 27 das
+entrevistas. Scripts em `validation/analise/`.
+
+## 7. Camada 6 — troca de projectos (REFI-QDA)
+
+`npm run validacao:troca` exporta cada projecto para QDPX, volta a importá-lo e compara os dois: códigos
+(identificador, nome, pai e descrição), passagens (pessoa, documento, posição, código, motivo e estado),
+memorandos, textos e casos. Depois repete com o QualCoder 4.0 pelo meio, usando o importador e o exportador dele.
+
+| Projecto | Documentos | Códigos | Passagens | Memorandos | Diferenças, directo | Diferenças, pelo QualCoder |
+|:--|--:|--:|--:|--:|--:|--:|
+| Fictício com casos difíceis | 2 | 8 | 8 | 4 | 0 | 0 |
+| Projecto de exemplo | 2 | 10 | 14 | 1 | 0 | 0 |
+| Entrevistas (cópia) | 2 | 126 | 488 | 0 | 0 | 0 |
+| Libretos (cópia) | 5 | 67 | 5 141 | 0 | 0 | 0 |
+
+Todos os QDPX e QDC são válidos contra os esquemas Project v1.0 e Codebook v1.0. A passagem pelo QualCoder
+mostrou duas perdas que a ida e volta directa não mostrava, corrigidas na exportação: a segunda codificação da
+mesma pessoa com o mesmo código na mesma passagem, e a ligação entre casos e documentos.
+
+O que a comparação não abrange, porque não segue no ficheiro: resumos do Quadro, recusas, data e modelo de cada
+sugestão, regras dos campos e, nos projectos de tabelas, os outros campos de cada unidade. O QualCoder altera as
+cores e desliga os memorandos dos códigos (o texto deles conserva-se).
+
+## 8. Ensaio no Obsidian
+
+`npm run test:obsidian` abre o Obsidian instalado com perfil e vault temporários, sem janela, e percorre as vistas,
+codifica, anula, exporta, importa e abre a ajuda e as definições, com escrita real no disco. Passou no Obsidian
+1.15.1 (Linux).
+
+## 9. Âmbito não coberto
+
+1. **Outros programas** — a troca só foi provada com o QualCoder 4.0. Não houve ensaio com o NVivo, o MAXQDA nem
+   o ATLAS.ti; do lado deles, a garantia é a validade contra o esquema.
+2. **Sugestões por modelo** — verifica-se que a citação está no texto e que o código existe, e não se a sugestão é
+   acertada. Os modelos não respondem sempre o mesmo.
 3. **Sistema operativo** — a validação correu em Linux (Omarchy, Node 26, LibreOffice 26.8,
    Taguette 1.5.3, QualCoder 4.0); não houve ensaio em Windows nem macOS, onde mudam as
    convenções de fim de linha e o BOM (ambos cobertos por testes).

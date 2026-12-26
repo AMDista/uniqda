@@ -2,21 +2,24 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25535854.svg)](https://doi.org/10.5281/zenodo.25535854)
 
-Análise qualitativa por projectos, no Obsidian. Cada projecto define o seu próprio esquema
-(campos), os seus livros de códigos e as suas tabelas Markdown. O plugin lê-os, valida-os e
-mostra-os numa vista de trabalho.
+Análise qualitativa de dados dentro do Obsidian. Os textos são notas do vault, e os códigos, as passagens e os
+memorandos ficam em ficheiros Markdown. O plugin nunca altera as notas que se codificam.
 
-- **Vista:** ícone do microscópio na barra lateral, ou o comando «Abrir a vista UniQDA». Esquerda:
-  casos e códigos (com árvore e contagens). Centro: registos e validação. Direita: ficha do
-  registo e fontes.
-- **Vistas:** Registos, Continuidade, Composição, Rede e Matriz, geradas do esquema do projecto.
-  Cada uma aparece se o projecto tiver os campos de que precisa, e um clique leva aos registos.
-- **Projectos:** o plugin encontra todas as pastas com um `_projecto.md` e escolhe-se o activo no
-  topo da vista. Os ficheiros Markdown são a fonte de verdade.
-- **Agentes:** as regras de escrita estão em `AGENTES.md`. O comando
-  `node scripts/uniqda.cjs validar <pasta>` verifica um projecto sem o Obsidian.
-- **Definir projecto:** separador do editor (esquema e livros de códigos) e botão «Novo projecto».
-  Escreve só em `_projecto.md` e `_codigos/`, nunca nas tabelas de dados.
+- **Codificar** passagens de notas inteiras ou de unidades em tabelas, com códigos e subcódigos, gravação
+  imediata e anulação.
+- **Livros de códigos:** importar de um protocolo, de uma tabela, de CSV ou de QDC; renomear, mover e fundir sem
+  perder codificações.
+- **Analisar:** matrizes (também por sobreposição), pesquisa combinada, frequências e palavras em contexto,
+  quadro de caso por tema, memorandos, gráficos e exportação em PNG, SVG, CSV e Markdown.
+- **Sugestões por modelo** (Gemini ou Claude, pela conta de quem usa): ficam à parte até o investigador decidir.
+- **Equipa:** codificação às cegas, acordo por passagem e por unidade, fila de revisão.
+- **Troca com outros programas** pelo padrão REFI-QDA: exporta e importa QDPX, exporta e lê QDC.
+
+O [guia](docs/GUIA.md) explica cada parte e abre-se também no plugin (**Mais ▾ → Ajuda**). As definições têm um
+projecto de exemplo, inventado, para experimentar.
+
+Para agentes e terminal, as regras de escrita estão em [`AGENTES.md`](AGENTES.md), e
+`node scripts/uniqda.cjs validar <pasta>` verifica um projecto sem o Obsidian.
 
 ## Instalação
 
@@ -35,6 +38,8 @@ plugin em Obsidian → Definições → Plugins da comunidade. Para desenvolver,
 npm install
 npm run build   # tsc + esbuild: main.js e scripts/uniqda.cjs
 npm test        # testes do núcleo, das vistas e da CLI (sem Obsidian)
+npm run test:interface && npm run test:analise && npm run test:nota   # num Chromium isolado
+npm run test:obsidian   # no Obsidian instalado, com perfil e vault temporários
 ```
 
 Depois de cada build, recarrega o plugin no Obsidian.
@@ -51,6 +56,7 @@ npm run validacao          # camada 1: oráculos, comparação e validação pel
 bash validation/tools/instalar_ferramentas.sh   # uma vez: Taguette, QualCoder, XSD
 npm run validacao:qda      # camada 2: Taguette, QDPX contra XSD e QualCoder
 npm run validacao:robustez # camada 3: entradas inválidas, idempotência, hashes, escala
+npm run validacao:troca    # camada 6: ida e volta em QDPX, directa e pelo QualCoder
 npm run validacao:reais    # camada 4: regressão nos dados reais do Vault (só agregados)
 ```
 
@@ -58,4 +64,4 @@ Resultados e limites em [`validation/RELATORIO-VALIDACAO.md`](validation/RELATOR
 
 ## Licença
 
-MIT — ver `LICENSE`.
+MIT — ver `LICENSE`. As bibliotecas incluídas estão em `LICENCAS-TERCEIROS.md`.

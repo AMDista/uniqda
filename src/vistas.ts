@@ -189,6 +189,19 @@ export interface Matriz {
 	totalColuna: Map<string, number>;
 	maximo: number;
 	semCodigo: number;
+	/** Peso de todos os registos com o código da linha (ou da coluna), tenham ou não código no outro campo: a base das percentagens. */
+	baseLinha: Map<string, number>;
+	baseColuna: Map<string, number>;
+	baseLinhas: number;
+	baseColunas: number;
+}
+
+export type ModoMatriz = "contagem" | "linha" | "coluna";
+
+/** Percentagem de uma célula sobre as unidades da linha ou da coluna; `null` sem base. */
+export function percentagem(m: Matriz, linha: string, coluna: string, modo: "linha" | "coluna"): number | null {
+	const base = modo === "linha" ? m.baseLinha.get(linha) : m.baseColuna.get(coluna);
+	return base ? (100 * (m.celulas.get(chaveCelula(linha, coluna)) ?? 0)) / base : null;
 }
 
 export const chaveCelula = (l: string, c: string): string => `${l}\u0001${c}`;
@@ -198,11 +211,18 @@ export function matriz(proj: Projeto, regs: Registo[], campoL: string, nivelL: N
 	const celulas = new Map<string, number>();
 	const tl = new Map<string, number>();
 	const tc = new Map<string, number>();
+	const bl = new Map<string, number>();
+	const bc = new Map<string, number>();
+	let [bls, bcs] = [0, 0];
 	let semCodigo = 0;
 	for (const r of regs) {
 		const ls = chavesNivel(proj, campoL, nivelL, r);
 		const cs = chavesNivel(proj, campoC, nivelC, r);
 		const p = w(r);
+		for (const l of ls) bl.set(l, (bl.get(l) ?? 0) + p);
+		for (const c of cs) bc.set(c, (bc.get(c) ?? 0) + p);
+		if (ls.length) bls += p;
+		if (cs.length) bcs += p;
 		if (!ls.length || !cs.length) {
 			semCodigo += p;
 			continue;
@@ -226,5 +246,9 @@ export function matriz(proj: Projeto, regs: Registo[], campoL: string, nivelL: N
 		totalColuna: tc,
 		maximo,
 		semCodigo,
+		baseLinha: bl,
+		baseColuna: bc,
+		baseLinhas: bls,
+		baseColunas: bcs,
 	};
 }

@@ -1,6 +1,6 @@
 {
 	"name": "uniqda",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Análise qualitativa por projectos no Obsidian.",
 	"main": "main.js",
 	"scripts": {
@@ -13,17 +13,25 @@
 		"validacao:robustez": "node validation/robustez/executar.mjs",
 		"validacao:reais": "python3 validation/dados_reais/regressao_reais.py",
 		"validacao:oraculo": "uv run --with pyyaml --with openpyxl python validation/oraculo/oraculo.py && uv run --with openpyxl python validation/oraculo/construir_calc.py",
-		"validacao:comparar": "node validation/comparar.mjs"
+		"validacao:comparar": "node validation/comparar.mjs",
+		"test:fumo": "node test/fumo_codificar.mjs",
+		"test:interface": "node test/interface.mjs",
+		"test:nota": "node test/nota.mjs",
+		"test:analise": "node test/analise.mjs",
+		"test:obsidian": "node test/obsidian.mjs",
+		"validacao:troca": "bash validation/camada6.sh"
 	},
 	"author": "Miguel Alves",
 	"license": "MIT",
 	"dependencies": {
+		"fflate": "^0.8.4",
 		"yaml": "^2.5.0"
 	},
 	"devDependencies": {
 		"@types/node": "^20.11.30",
 		"builtin-modules": "^3.3.0",
 		"esbuild": "^0.20.2",
+		"linkedom": "^0.18.15",
 		"obsidian": "latest",
 		"tslib": "^2.6.2",
 		"typescript": "^5.4.3"

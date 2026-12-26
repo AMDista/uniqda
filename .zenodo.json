@@ -1,6 +1,6 @@
 {
   "title": "UniQDA: análise qualitativa por projectos no Obsidian",
-  "description": "<p>UniQDA é um complemento (plugin) do Obsidian para análise qualitativa por projectos. Cada projecto define o seu próprio esquema num <code>_projecto.md</code> (campos, papéis, hierarquias), livros de códigos em Markdown com hierarquia e definição operacional, e tabelas Markdown de registos (uma linha por unidade de registo). O plugin lê, valida e mostra esses dados numa vista de trabalho com contagens, continuidade, composição, rede e matriz, sem escrever nas tabelas.</p><p>Inclui um editor de projecto e uma linha de comandos (<code>uniqda validar</code>) para agentes e terminal.</p><p><strong>Validação técnica:</strong> o repositório contém um dossier em <code>validation/</code> com um projecto fictício, um oráculo independente em Python, uma folha de cálculo do LibreOffice com fórmulas auditáveis, confronto com o Taguette 1.5.3 e com o QualCoder 4.0 (QDPX validado contra o XSD do REFI-QDA), testes de robustez e idempotência, escala (6 000 registos) e regressão nos dados reais da tese com os totais publicados. Resultados em <code>validation/RELATORIO-VALIDACAO.md</code>.</p>",
+  "description": "<p>UniQDA é um complemento (plugin) do Obsidian para análise qualitativa de dados. Os textos são notas do utilizador, que o plugin nunca altera; os livros de códigos, as passagens codificadas e os memorandos ficam em ficheiros Markdown.</p><p>Permite codificar passagens de notas inteiras ou de unidades em tabelas, com códigos hierárquicos; importar, renomear, mover e fundir códigos; cruzar códigos em matrizes, também por sobreposição; pesquisar, contar palavras e resumir casos por tema; pedir sugestões a modelos de linguagem, que só entram na codificação por decisão do investigador; codificar às cegas com várias pessoas e medir o acordo; e trocar projectos com outros programas pelo padrão REFI-QDA (QDPX e QDC). Inclui um guia, um projecto de exemplo e uma linha de comandos.</p><p><strong>Validação técnica:</strong> o dossier em <code>validation/</code> confronta os cálculos com oráculos independentes em Python e LibreOffice, com o Taguette 1.5.3 e com o QualCoder 4.0, e verifica que a ida e volta de projectos em QDPX, directa e pelo QualCoder 4.0, conserva códigos e passagens. Resultados e limites em <code>validation/RELATORIO-VALIDACAO.md</code>.</p>",
   "creators": [
     {
       "name": "Alves, Miguel",
@@ -21,8 +21,8 @@
   "upload_type": "software",
   "access_right": "open",
   "language": "por",
-  "version": "0.1.0",
-  "publication_date": "2026-12-22",
+  "version": "0.2.0",
+  "publication_date": "2026-12-26",
   "related_identifiers": [
     {
       "identifier": "https://github.com/AMDista/uniqda",

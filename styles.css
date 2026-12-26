@@ -18,8 +18,9 @@
 .uq-seta { width: 1em; color: var(--text-muted); }
 .uq-rot { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .uq-n { color: var(--text-muted); font-size: 0.85em; font-variant-numeric: tabular-nums; }
-.uq-abas { display: flex; gap: 4px; margin-bottom: 8px; }
-.uq-aba-activa { background: var(--interactive-accent); color: var(--text-on-accent); }
+.uq-abas { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+/* mais específico do que o estilo dos botões do Obsidian, que de outro modo apaga a cor */
+.uq-abas button.uq-aba.uq-aba-activa { background-color: var(--interactive-accent); color: var(--text-on-accent); font-weight: 700; }
 .uq-tab { border-collapse: collapse; font-size: 0.85em; width: 100%; }
 .uq-tab th { cursor: pointer; position: sticky; top: 0; background: var(--background-primary); text-align: left; padding: 3px 6px; }
 .uq-tab td { vertical-align: top; cursor: pointer; padding: 2px 6px; border-top: 1px solid var(--background-modifier-border); }
@@ -57,15 +58,149 @@
 .uq-g-casa { font-weight: 700; }
 .uq-g-calor { border-collapse: collapse; font-size: 0.72em; table-layout: fixed; }
 .uq-g-calor th { font-weight: 400; color: var(--text-muted); padding: 1px 2px; text-align: center; width: 30px; }
-.uq-g-calor th.uq-g-rot { text-align: left; width: 48px; color: var(--text-normal); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.uq-g-calor th.uq-g-rot { text-align: left; width: auto; min-width: 48px; max-width: 260px; padding-right: 8px; white-space: nowrap; color: var(--text-normal); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .uq-g-calor td { border: 1px solid var(--background-modifier-border); height: 20px; text-align: center; padding: 0; }
 .uq-g-matriz th { width: 44px; }
+.uq-g-calor th.uq-g-col { min-width: 64px; max-width: 90px; vertical-align: bottom; white-space: normal; overflow-wrap: break-word; }
 .uq-g-soma { color: var(--text-muted); font-weight: 600; }
 .uq-g-cel { cursor: pointer; }
 .uq-g-leg { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82em; margin-bottom: 4px; }
 .uq-g-quadro { display: inline-block; width: 10px; height: 10px; vertical-align: middle; }
-.uq-g-barras { max-width: 720px; }
+.uq-g-composicao { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: flex-end; }
+.uq-g-composicao .uq-g-mapa { min-width: 0; max-width: 100%; }
+.uq-g-barras { display: block; max-width: min(100%, 720px); height: auto; }
 .uq-g-barra { cursor: pointer; }
 .uq-g-rede { max-width: 760px; }
 .uq-g-aresta { cursor: pointer; }
 .uq-g-tab-rede td { text-align: left; }
+
+.uq-chip { display: inline-block; border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 0 6px; margin: 1px 3px 1px 0; font-size: 0.85em; cursor: help; white-space: nowrap; }
+.uq-ac-tab td, .uq-ac-tab th { white-space: nowrap; }
+.uq-ac-tab { width: auto; margin-bottom: 6px; }
+.uq-ac-abre { cursor: pointer; }
+
+/* ---------- vista de codificação ---------- */
+.uq-qda { display: grid !important; grid-template-columns: 260px minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr) 220px; grid-template-areas: "topo topo topo" "docs nav cod" "docs rec cod"; height: 100%; padding: 0 !important; overflow: hidden; }
+.uq-qda-topo { grid-area: topo; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--background-modifier-border); }
+.uq-qda-acc { margin-left: auto; display: flex; gap: 6px; }
+.uq-qda-togg { font-size: 0.85em; margin-right: 8px; }
+.uq-qda-docs { grid-area: docs; overflow: hidden; display: flex; flex-direction: column; border-right: 1px solid var(--background-modifier-border); }
+.uq-qda-cod { grid-area: cod; overflow: hidden; display: flex; flex-direction: column; border-left: 1px solid var(--background-modifier-border); }
+.uq-qda-nav { grid-area: nav; overflow-y: auto; padding: 6px 12px; position: relative; }
+.uq-qda-rec { grid-area: rec; overflow: auto; border-top: 1px solid var(--background-modifier-border); padding: 4px 8px; }
+.uq-qda-cab { display: flex; justify-content: space-between; align-items: center; font-weight: 700; padding: 6px 8px 2px; }
+.uq-qda-ctl { display: flex; gap: 4px; padding: 2px 8px 6px; }
+.uq-qda-ctl input { flex: 1 1 auto; min-width: 0; }
+.uq-qda-lista { overflow-y: auto; flex: 1 1 auto; }
+.uq-qda-marca { width: 1.2em; text-align: center; color: var(--text-muted); }
+.uq-qda-navcab { display: flex; align-items: center; gap: 6px; position: sticky; top: 0; background: var(--background-primary); padding: 2px 0 4px; z-index: 2; }
+.uq-qda-uid { font-weight: 700; }
+.uq-qda-atrib { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8em; color: var(--text-muted); margin-bottom: 4px; }
+/* altura fixa: o texto por baixo não pode saltar quando se aplica um código */
+.uq-qda-estado { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; margin: 4px 0 10px; height: 26px; overflow: hidden; }
+.uq-qda-campo { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8em; border-radius: 10px; padding: 1px 8px; border: 1px solid var(--background-modifier-border); }
+.uq-qda-ok { border-color: var(--color-green); }
+.uq-qda-viol { border-color: var(--text-error); color: var(--text-error); }
+.uq-qda-falta { opacity: 0.7; border-style: dashed; }
+.uq-qda-mini { font-size: 0.75em; padding: 0 5px; margin-left: 4px; height: auto; }
+.uq-qda-corpo { display: flex; gap: 8px; align-items: stretch; }
+.uq-qda-margem { position: relative; flex: 0 0 auto; min-width: 86px; }
+.uq-qda-texto { flex: 1 1 auto; white-space: pre-wrap; line-height: 1.7; font-size: 1.02em; user-select: text; cursor: text; }
+.uq-qda-faixa { position: absolute; width: 8px; border-left: 3px solid; border-top: 1px solid; border-bottom: 1px solid; border-top-color: inherit; border-bottom-color: inherit; cursor: pointer; box-sizing: border-box; }
+.uq-qda-faixa:hover { background: var(--background-modifier-hover); }
+.uq-qda-faixa-rot { position: absolute; top: -2px; left: 4px; font-size: 0.62em; font-weight: 700; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; pointer-events: none; }
+.uq-qda-proposta { border-left-style: dashed; opacity: 0.75; }
+.uq-qda-perdido { border-left-style: dotted; }
+.uq-qda-barra-sel { position: sticky; bottom: 0; background: var(--background-secondary); border: 1px solid var(--background-modifier-border); border-radius: 6px; padding: 4px 8px; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85em; }
+.uq-qda-codigo { gap: 6px; }
+.uq-qda-ramo .uq-rot { font-weight: 600; }
+.uq-qda-cor { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+.uq-qda-aqui { background: var(--background-modifier-active-hover); }
+.uq-qda-aqui .uq-rot::after { content: " ✓"; color: var(--color-green); }
+.uq-qda-rec-on .uq-rot { text-decoration: underline; }
+.uq-qda-codigo .uq-qda-inteira { opacity: 0; }
+.uq-qda-codigo:hover .uq-qda-inteira, .uq-qda-inteira.uq-qda-on, .uq-qda-inteira:focus-visible { opacity: 1; }
+.uq-qda-inteira.uq-qda-on { color: var(--color-green); }
+.uq-qda-pordef .uq-rot { font-style: italic; }
+::highlight(uq-sel) { background-color: var(--text-selection, #b3d4ff); }
+.uq-qda-rapido { position: absolute; z-index: 5; width: 360px; max-width: 95%; background: var(--background-primary); border: 1px solid var(--background-modifier-border); border-radius: 8px; box-shadow: var(--shadow-l, 0 6px 24px rgba(0, 0, 0, 0.25)); padding: 8px; }
+.uq-qda-rapido input { width: 100%; }
+.uq-qda-rapido-lista { max-height: 210px; overflow-y: auto; margin: 6px 0; }
+.uq-qda-rapido .uq-item { padding: 3px 6px; border-radius: 4px; }
+.uq-qda-criar .uq-rot { color: var(--text-accent); }
+.uq-qda-recente .uq-rot { font-weight: 600; }
+
+/* ---------- documentos ---------- */
+.uq-md-oculto { display: none; }
+.uq-md-negrito { font-weight: 700; }
+.uq-md-italico { font-style: italic; }
+.uq-md-titulo { font-weight: 700; font-size: 1.2em; }
+.uq-qda-juntar { font-weight: 400; }
+.uq-qda-avisos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; font-size: 0.85em; }
+.uq-qda-avisos .uq-chip { cursor: pointer; white-space: normal; }
+.uq-qda-original { flex-basis: 100%; }
+.uq-na-nota-criar { color: var(--text-accent); }
+.uq-qda-limite { white-space: nowrap; }
+.uq-qda-a-ajustar { font-weight: 600; color: var(--text-accent); }
+
+/* ---------- importar e gerir códigos ---------- */
+.uq-imp-modal { width: min(900px, 95vw); }
+.uq-imp-barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.uq-imp-rodape { justify-content: flex-end; }
+.uq-imp-texto { width: 100%; min-height: 140px; margin: 8px 0; }
+.uq-imp-lista { max-height: 50vh; overflow-y: auto; }
+.uq-imp-bloco { border: 1px solid var(--background-modifier-border); border-radius: 6px; padding: 2px 10px 8px; margin: 6px 0; }
+.uq-imp-titulo { font-weight: 600; cursor: pointer; }
+.uq-imp-fora { opacity: 0.65; }
+.uq-imp-linha { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0; }
+.uq-imp-linha .uq-imp-cod { width: 9em; }
+.uq-imp-linha .uq-imp-nome { flex: 1 1 14em; }
+.uq-imp-estado { font-size: 0.8em; color: var(--text-muted); min-width: 5.5em; }
+.uq-imp-novo { color: var(--color-green); }
+.uq-imp-diferente, .uq-imp-repetido { color: var(--text-accent); }
+.uq-imp-obs { flex-basis: 100%; padding-left: 26px; font-size: 0.85em; color: var(--text-muted); }
+.uq-imp-obs.uq-erro { color: var(--text-error); }
+.uq-imp-modelo { border-top: 1px solid var(--background-modifier-border); padding-top: 6px; }
+.uq-qda-alvo { outline: 2px solid var(--interactive-accent); }
+
+/* ---------- análise ---------- */
+.uq-an-linha { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 5px 0; font-size: 0.9em; }
+.uq-an-rot { font-weight: 600; }
+.uq-an-consulta { border: 1px solid var(--background-modifier-border); border-radius: 6px; padding: 4px 10px; margin-bottom: 8px; }
+.uq-an-cod { max-width: 230px; }
+.uq-an-num { width: 5em; }
+.uq-an-termo { flex: 1 1 320px; }
+.uq-an-titulo { font-weight: 700; margin: 6px 0 2px; }
+.uq-an-exportar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
+.uq-an-linha .uq-an-exportar { margin: 0 0 0 auto; }
+.uq-an-onde { color: var(--text-muted); max-width: 16em; overflow-wrap: anywhere; }
+.uq-an-texto { white-space: pre-line; }
+.uq-an-antes { text-align: right; color: var(--text-muted); }
+.uq-an-achado { font-weight: 700; white-space: nowrap; }
+.uq-an-depois { color: var(--text-muted); }
+.uq-an-palavras { columns: 180px; column-gap: 18px; }
+.uq-an-palavra { position: relative; display: flex; justify-content: space-between; padding: 1px 6px; break-inside: avoid; cursor: pointer; font-size: 0.9em; }
+.uq-an-palavra:hover { background: var(--background-modifier-hover); }
+.uq-an-barra { position: absolute; inset: 1px auto 1px 0; background: var(--interactive-accent); opacity: 0.18; border-radius: 2px; }
+.uq-an-rolo { overflow-x: auto; }
+.uq-an-quadro { border-collapse: collapse; font-size: 0.85em; }
+.uq-an-quadro th { text-align: left; vertical-align: top; padding: 4px 6px; }
+.uq-an-quadro td { border: 1px solid var(--background-modifier-border); vertical-align: top; min-width: 220px; max-width: 320px; padding: 4px 6px; }
+.uq-an-resumo { width: 100%; min-height: 3.2em; resize: vertical; }
+.uq-an-citas { max-height: 220px; overflow-y: auto; }
+.uq-an-cita { cursor: pointer; padding: 2px 0; border-top: 1px dotted var(--background-modifier-border); color: var(--text-muted); }
+.uq-an-cita:hover { color: var(--text-normal); }
+.uq-a-exportar .uq-nota { display: none; }
+.uq-a-exportar .uq-g-mapa-cab .uq-nota { display: inline; }
+.uq-a-exportar .uq-g-calor th.uq-g-rot { max-width: none; }
+
+/* ---------- sugestões e revisão ---------- */
+.uq-qda-em-decisao { outline: 2px dashed var(--interactive-accent); outline-offset: 1px; }
+.uq-qda-recusada { opacity: 0.25; }
+.uq-qda-barra-prop { border-style: dashed; border-color: var(--interactive-accent); }
+.uq-prop-motivo { flex-basis: 100%; color: var(--text-muted); }
+.uq-qda-togg, .uq-qda-quem { font-size: 0.9em; }
+
+/* ---------- troca, ajuda ---------- */
+.uq-ajuda { width: min(860px, 92vw); }
+.uq-ajuda table { width: 100%; }

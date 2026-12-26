@@ -42,6 +42,16 @@ validation/
   Camada 4 — regressão nos dados reais (só agregados)
   dados_reais/regressao_reais.py  valida os 3 projectos reais e compara com os números publicados
   dados_reais/regressao_reais.json   totais agregados e verificações (sem dados dos registos)
+
+  Análise e acordo (camada 5)
+  analise/                        sobreposição e acordo por passagem contra oráculos em Python e o QualCoder
+
+  Camada 6 — troca com outros programas
+  camada6.sh                      ida e volta em QDPX, directa e pelo QualCoder 4.0, e validade dos ficheiros
+  qdpx/projecto_dificil.mjs       projecto fictício com emojis, CRLF, nomes repetidos e memorandos
+  qdpx/comparar_projectos.mjs     compara dois projectos, código a código e passagem a passagem
+  qdpx/validar_ficheiros.py       valida QDPX e QDC contra os esquemas do REFI-QDA
+  qualcoder/ida_volta.py          importa e volta a exportar com o código do próprio QualCoder
 ```
 
 ## Como correr
@@ -54,6 +64,7 @@ npm run validacao      # camada 1: oráculos + comparação + validação pela C
 bash validation/tools/instalar_ferramentas.sh   # uma vez: Taguette, QualCoder, XSD
 npm run validacao:qda  # camada 2: Taguette + QDPX/XSD + QualCoder
 npm run validacao:robustez  # camada 3: entradas inválidas, idempotência, hashes, escala
+npm run validacao:troca     # camada 6: ida e volta em QDPX
 npm run validacao:reais     # camada 4: regressão no Vault (só agregados; não se aplica fora dele)
 ```
 
@@ -108,7 +119,7 @@ código do plugin:
 
 Limite desta camada: os QDA externos contam segmentos codificados sem peso; pesos, datas,
 continuidade, rede e matriz não têm equivalente no QDPX e ficam cobertos pela camada 1. O
-QualCoder foi usado no sentido UniQDA → QDPX → QualCoder (o UniQDA ainda não importa QDPX).
+QualCoder foi usado no sentido UniQDA → QDPX → QualCoder (a ida e volta completa está na camada 6).
 
 ## O que a camada 3 verifica
 

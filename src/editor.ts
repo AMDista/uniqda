@@ -16,9 +16,10 @@ import {
 	TIPOS,
 	Tipo,
 	usoDosCodigos,
+	usoNasCodificacoes,
 	verificarProjecto,
 } from "./nucleo";
-import { MODELO_CODIGOS, MODELO_DADOS, MODELO_PROJECTO } from "./modelos";
+import { MODELO_CODIGOS, MODELO_DADOS, MODELO_PROJECTO, MODELO_PROJECTO_DOCS } from "./modelos";
 
 /** O que o editor precisa do plugin: ler e escrever ficheiros do vault. */
 export interface Anfitriao {
@@ -48,6 +49,7 @@ const AJUDA_PAPEL: Record<string, string> = {
 	fonte: "fontes que abrem ao lado",
 	texto: "conteúdo citado",
 	atributo: "só aparece na ficha",
+	id: "identificador único da unidade",
 };
 
 function entrada(pai: HTMLElement, rotulo: string, valor: string, aoMudar: (v: string) => void, opcoes: { largura?: string; ajuda?: string; lista?: string[] } = {}): HTMLInputElement {
@@ -151,7 +153,7 @@ export class EditorProjecto {
 		campos.createDiv({ cls: "uq-nota", text: "Cada campo é uma coluna das tabelas. O papel diz às vistas o que fazer com ela." });
 		f.campos.forEach((c, i) => this.cartaoCampo(campos, f, c, i));
 		campos.createEl("button", { text: "+ Adicionar campo" }).onclick = () => {
-			f.campos.push({ id: "", nome: "", tipo: "texto", papel: "texto", livro: "", valores: "", multiplo: false, obrigatorio: false, alias: "", colunas: "" });
+			f.campos.push({ id: "", nome: "", tipo: "texto", papel: "texto", livro: "", valores: "", multiplo: false, obrigatorio: false, alias: "", colunas: "", min: "", max: "", ramos: "" });
 			this.desenhar();
 		};
 
@@ -227,6 +229,20 @@ export class EditorProjecto {
 		}
 		entrada(g, "Cabeçalhos alternativos (alias)", c.alias, (v) => (c.alias = v));
 		if (c.tipo === "codigo") entrada(g, "Colunas em sequência (geral → específico)", c.colunas, (v) => (c.colunas = v), { ajuda: "Ex.: Tipo, Subtipo. Vale o último preenchido." });
+		if (c.tipo === "codigo") {
+			entrada(g, "Mínimo de códigos", c.min, (v) => {
+				c.min = v;
+				this.verificar();
+			}, { largura: "6em", ajuda: "Vazio = sem mínimo." });
+			entrada(g, "Máximo de códigos", c.max, (v) => {
+				c.max = v;
+				this.verificar();
+			}, { largura: "6em", ajuda: "Vazio = sem máximo. 1 = um só código." });
+			entrada(g, "Limites por ramo", c.ramos, (v) => {
+				c.ramos = v;
+				this.verificar();
+			}, { ajuda: "Ex.: A: 1-1, B: 0-3 (código de topo: mínimo-máximo)." });
+		}
 		const marcas = cartao.createDiv({ cls: "uq-ed-marcas" });
 		caixaMarca(marcas, "Obrigatório", c.obrigatorio, (v) => (c.obrigatorio = v));
 		if (c.tipo === "codigo" || c.tipo === "enum") caixaMarca(marcas, "Vários valores (separados por ;)", c.multiplo, (v) => (c.multiplo = v));
@@ -279,6 +295,7 @@ export class EditorProjecto {
 		const livro = lerLivro(this.livroActual, texto, caminho, lixo);
 		const linhas = livro.ordem.map((c) => ({ ...livro.codigos.get(c)!, orig: c }));
 		const uso = this.proj ? usoDosCodigos(this.proj, this.livroActual) : new Map<string, number>();
+		if (this.proj) for (const [c, n] of usoNasCodificacoes(this.proj, this.livroActual)) uso.set(c, (uso.get(c) ?? 0) + n);
 
 		e.createDiv({ cls: "uq-nota", text: "Escreve a descrição operacional antes de codificar: o que o código inclui, o que exclui e um exemplo. Um código só se renomeia ou apaga se nenhum registo o usar." });
 		const tab = e.createEl("table", { cls: "uq-tab uq-ed-livro" });
@@ -338,7 +355,7 @@ export class EditorProjecto {
 			}
 			// um código renomeado leva os filhos consigo
 			const renomes = new Map(estado.filter((l) => l.orig && l.orig !== l.codigo).map((l) => [l.orig, l.codigo] as [string, string]));
-			const finais: Codigo[] = estado.map((l) => ({ codigo: l.codigo, nome: l.nome, pai: renomes.get(l.pai) ?? l.pai, descricao: l.descricao }));
+			const finais: Codigo[] = estado.map((l) => ({ codigo: l.codigo, nome: l.nome, pai: renomes.get(l.pai) ?? l.pai, descricao: l.descricao, cor: l.cor, extra: l.extra }));
 			const novo = substituirTabelaLivro(texto!, finais);
 			const p2: Problema[] = [];
 			lerLivro(this.livroActual, novo, caminho, p2);
@@ -361,15 +378,15 @@ export class EditorProjecto {
 				erros.push("Há um código sem identificador.");
 				continue;
 			}
-			if (/\s/.test(l.codigo)) erros.push(`O código «${l.codigo}» não pode ter espaços.`);
+			if (/[|;]/.test(l.codigo)) erros.push(`O código «${l.codigo}» não pode ter | nem ;.`);
 			if (vistos.has(l.codigo)) erros.push(`O código «${l.codigo}» está repetido.`);
 			vistos.add(l.codigo);
-			if (l.orig && l.orig !== l.codigo && (uso.get(l.orig) ?? 0) > 0) erros.push(`«${l.orig}» está em uso por ${uso.get(l.orig)} registos e não pode ser renomeado aqui. Altera primeiro as tabelas.`);
+			if (l.orig && l.orig !== l.codigo && (uso.get(l.orig) ?? 0) > 0) erros.push(`«${l.orig}» está em uso em ${uso.get(l.orig)} sítios (tabelas e codificações) e não pode ser renomeado aqui.`);
 		}
 		const actuais = new Set(linhas.map((l) => l.orig).filter((x) => x));
 		if (this.proj) {
 			for (const [c, n] of uso) {
-				if (n > 0 && !linhas.some((l) => l.orig === c)) erros.push(`«${c}» está em uso por ${n} registos e não pode ser removido.`);
+				if (n > 0 && !linhas.some((l) => l.orig === c)) erros.push(`«${c}» está em uso em ${n} sítios (tabelas e codificações) e não pode ser removido.`);
 			}
 		}
 		void actuais;
@@ -393,16 +410,23 @@ export class NovoProjectoModal extends Modal {
 		c.createEl("h3", { text: "Novo projecto UniQDA" });
 		entrada(c, "Nome do projecto", "", (v) => (this.nome = v), { largura: "100%" });
 		entrada(c, "Pasta onde criar (relativa ao vault; vazio é a raiz)", this.pasta, (v) => (this.pasta = v.replace(/^\/+|\/+$/g, "")), { largura: "100%" });
-		c.createDiv({ cls: "uq-nota", text: "Cria a pasta do projecto com _projecto.md, _codigos/temas.md e dados/exemplo.md, que depois defines no editor." });
+		let docs = true;
+		seleccao(c, "O que vais codificar", [["docs", "Notas do vault (transcrições, diários, artigos)"], ["tabelas", "Unidades já cortadas em tabelas"]], "docs", (v) => (docs = v === "docs"));
+		c.createDiv({ cls: "uq-nota", text: "Com notas, escolhes depois quais, em «Codificar», e crias os códigos à medida que lês. Com tabelas, cria a pasta do projecto com _projecto.md, _codigos/temas.md e dados/exemplo.md, que depois defines no editor." });
 		const erro = c.createDiv({ cls: "uq-erro" });
 		c.createEl("button", { text: "Criar projecto", cls: "mod-cta" }).onclick = async () => {
 			const nome = this.nome.trim();
 			if (!nome) return erro.setText("Falta o nome.");
 			const pasta = junta(this.pasta, nome.replace(/[\\/:*?"<>|]/g, "-"));
 			if ((await this.host.lerFicheiro(junta(pasta, "_projecto.md"))) !== null) return erro.setText("Já existe um projecto nessa pasta.");
-			await this.host.escreverFicheiro(junta(pasta, "_projecto.md"), MODELO_PROJECTO(nome));
-			await this.host.escreverFicheiro(junta(pasta, "_codigos/temas.md"), MODELO_CODIGOS);
-			await this.host.escreverFicheiro(junta(pasta, "dados/exemplo.md"), MODELO_DADOS);
+			if (docs) {
+				await this.host.escreverFicheiro(junta(pasta, "_codigos/codigos.md"), livroModelo("codigos"));
+				await this.host.escreverFicheiro(junta(pasta, "_projecto.md"), MODELO_PROJECTO_DOCS(nome));
+			} else {
+				await this.host.escreverFicheiro(junta(pasta, "_projecto.md"), MODELO_PROJECTO(nome));
+				await this.host.escreverFicheiro(junta(pasta, "_codigos/temas.md"), MODELO_CODIGOS);
+				await this.host.escreverFicheiro(junta(pasta, "dados/exemplo.md"), MODELO_DADOS);
+			}
 			this.close();
 			await this.aoCriar(pasta);
 		};

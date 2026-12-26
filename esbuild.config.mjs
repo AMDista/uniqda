@@ -5,6 +5,7 @@ import builtins from "builtin-modules";
 const banner = `/*
 Este ficheiro é gerado automaticamente pelo esbuild a partir de src/.
 Não editar à mão: as alterações serão perdidas no próximo build.
+Inclui yaml (ISC) e fflate (MIT): ver LICENCAS-TERCEIROS.md no repositório.
 */
 `;
 
@@ -14,6 +15,7 @@ const prod = process.argv[2] === "production";
 const plugin = await esbuild.context({
 	banner: { js: banner },
 	entryPoints: ["src/main.ts"],
+	loader: { ".md": "text" },
 	bundle: true,
 	external: ["obsidian", "electron", "@codemirror/*", "@lezer/*", ...builtins],
 	format: "cjs",

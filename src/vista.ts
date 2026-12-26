@@ -1,13 +1,22 @@
 import { ItemView, TFile, WorkspaceLeaf } from "obsidian";
 import { EditorProjecto, NovoProjectoModal } from "./editor";
 import type UniQdaPlugin from "./main";
-import { desenharComposicao, desenharContinuidade, desenharMatriz, desenharRede } from "./graficos";
-import { camposDeCodigo, CASO, composicao, continuidade, matriz, Nivel, Opcao, rede, rotuloChave } from "./vistas";
-import { Campo, contagens, Faceta, facetas, filtrar, Projeto, Registo, Seleccao } from "./nucleo";
+import { desenharComposicao, desenharContinuidade, desenharMatriz, desenharRede, linhasMatriz } from "./graficos";
+import { Celula, chaveCod, Corpus, corpus, paraCsv, paraTabelaMd, sobreposicao } from "./analise";
+import { botoesExportar, Contexto, desenharMemorandos, desenharPalavras, desenharPesquisa, desenharQuadro, estadoInicial } from "./vista_analise";
+import { paraPng, paraSvg } from "./exportar";
+import type { Memo, Resumo } from "./memorandos";
+import { camposDeCodigo, CASO, composicao, continuidade, matriz, ModoMatriz, Nivel, Opcao, rede, rotuloChave } from "./vistas";
+import { Campo, contagens, Faceta, facetas, filtrar, junta, Projeto, Registo, Seleccao } from "./nucleo";
+import { codificadorActivo, comCodigosDe, idFinal } from "./codificacao";
+import { desenharRevisao, revisaoInicial } from "./vista_revisao";
+import { ficheiroRecusas, lerRecusas } from "./sugerir";
+import type { LinhaProposta } from "./nucleo";
+import { desenharAcordo, EstadoAcordo } from "./vista_acordo";
 
 export const TIPO_VISTA = "uniqda-vista";
 
-type Aba = "registos" | "continuidade" | "composicao" | "rede" | "matriz" | "validacao" | "projecto";
+type Aba = "registos" | "continuidade" | "composicao" | "rede" | "matriz" | "pesquisa" | "palavras" | "quadro" | "memorandos" | "acordo" | "revisao" | "validacao" | "projecto";
 interface Escolha {
 	campo: string;
 	nivel: Nivel;
@@ -22,7 +31,13 @@ const LIMITE_LINHAS = 400;
  * registos e a direita mostra a ficha, campo a campo. Só lê: não escreve nas tabelas.
  */
 export class VistaUniQda extends ItemView {
+	/** O projecto que se mostra: com os códigos das tabelas ou com os de um codificador (`fonte`). */
 	private proj: Projeto | null = null;
+	/** O projecto tal como está nos ficheiros. */
+	private base: Projeto | null = null;
+	/** «» = tabelas de dados; senão, o id do codificador. */
+	private fonte = "";
+	private fontePasta = "";
 	private fac: Faceta[] = [];
 	private sel: Seleccao = new Map();
 	private pesquisa = "";
@@ -36,9 +51,23 @@ export class VistaUniQda extends ItemView {
 	private comp: Escolha = { campo: "", nivel: "principal" };
 	private matL: Escolha = { campo: CASO, nivel: "detalhado" };
 	private matC: Escolha = { campo: "", nivel: "principal" };
+	private matModo: ModoMatriz = "contagem";
+	private compRelativo = false;
+	/** Matriz de passagens que se sobrepõem, em vez de registos com os dois códigos. */
+	private matSobre = false;
+	private an = estadoInicial();
+	private integral = new Map<string, string>();
+	private memos: Memo[] = [];
+	private resumos: Resumo[] = [];
+	private corpusFeito: { chave: string; base: Projeto; c: Corpus } | null = null;
 	private colapsadas = new Set<string>();
 	private abertas = new Set<string>();
 	private temporizador: number | null = null;
+	private acordo: EstadoAcordo = { campo: "", a: "", b: "", alfa: false, lista: false, limiar: 0 };
+	private rev = revisaoInicial();
+	private recusas: LinhaProposta[] = [];
+	/** Quem codifica às cegas neste computador, ou vazio. */
+	private cego = "";
 
 	private elTopo!: HTMLElement;
 	private elEsq!: HTMLElement;
@@ -80,7 +109,8 @@ export class VistaUniQda extends ItemView {
 	agendarRecarga(caminho: string): void {
 		const p = this.plugin.definicoes.activo;
 		const dados = this.proj?.esquema.dados ?? "dados";
-		if (!p || !this.plugin.dependeDe(p, caminho, dados)) return;
+		const eDoc = !!this.base?.registos.some((r) => r.texto !== undefined && r.ficheiro === caminho);
+		if (!p || (!eDoc && !this.plugin.dependeDe(p, caminho, dados))) return;
 		if (this.temporizador !== null) window.clearTimeout(this.temporizador);
 		this.temporizador = window.setTimeout(() => {
 			this.temporizador = null;
@@ -89,8 +119,23 @@ export class VistaUniQda extends ItemView {
 	}
 
 	async recarregar(): Promise<void> {
-		this.proj = await this.plugin.carregar(this.plugin.definicoes.activo);
+		this.base = await this.plugin.carregar(this.plugin.definicoes.activo);
+		if (this.base && this.fontePasta !== this.base.pasta) {
+			// os documentos só têm códigos na codificação: começar pela do investigador
+			this.fontePasta = this.base.pasta;
+			this.an = estadoInicial();
+			this.rev = revisaoInicial();
+			this.fonte = this.base.esquema.documentos.length ? idFinal(this.base) ?? "" : "";
+		}
+		const eu = this.base ? codificadorActivo(this.base, this.plugin.definicoes.codificador) : null;
+		this.cego = this.base && eu && eu !== idFinal(this.base) ? eu : "";
+		// às cegas, só se vê a própria codificação
+		if (this.cego) this.fonte = this.cego;
+		if (this.fonte && !this.cego && !this.base?.propostas.get(this.fonte)?.size) this.fonte = "";
+		this.recusas = this.base ? lerRecusas(await this.plugin.lerFicheiro(ficheiroRecusas(this.base))) : [];
+		this.proj = this.base && this.fonte ? comCodigosDe(this.base, this.fonte) : this.base;
 		this.fac = this.proj ? facetas(this.proj) : [];
+		if (this.base) [this.integral, this.memos, this.resumos] = await Promise.all([this.plugin.textosIntegrais(this.base), this.plugin.memorandos(), this.plugin.resumos()]);
 		this.iniciarEscolhas();
 		for (const f of this.fac) {
 			const papel = this.campo(f.id)?.papel;
@@ -98,7 +143,7 @@ export class VistaUniQda extends ItemView {
 		}
 		if (this.escolhido) {
 			const a = this.escolhido;
-			this.escolhido = this.proj?.registos.find((r) => r.ficheiro === a.ficheiro && r.linha === a.linha) ?? null;
+			this.escolhido = this.proj?.registos.find((r) => r.ficheiro === a.ficheiro && r.linha === a.linha && r.passagem?.[0] === a.passagem?.[0]) ?? null;
 		}
 		this.desenhar();
 	}
@@ -107,6 +152,18 @@ export class VistaUniQda extends ItemView {
 
 	private lista(excepto?: string): Registo[] {
 		return this.proj ? filtrar(this.proj, this.fac, this.sel, this.pesquisa, excepto) : [];
+	}
+
+	/** Textos e passagens para a análise. Dos filtros da esquerda contam os que não são códigos. */
+	private corpus(): Corpus {
+		const base = this.base!;
+		const fac = this.fac.filter((f) => this.campo(f.id)?.papel !== "codigo" && this.sel.get(f.id)?.size);
+		const chave = JSON.stringify([this.fonte, fac.map((f) => [f.id, [...this.sel.get(f.id)!]])]);
+		if (this.corpusFeito?.chave !== chave || this.corpusFeito.base !== base) {
+			const regs = base.registos.filter((r) => fac.every((f) => f.chaves(r).some((k) => this.sel.get(f.id)!.has(k))));
+			this.corpusFeito = { chave, base, c: corpus(base, this.fonte, this.integral, regs) };
+		}
+		return this.corpusFeito.c;
 	}
 
 	private campo(id: string): Campo | undefined {
@@ -126,6 +183,17 @@ export class VistaUniQda extends ItemView {
 		this.desenharDireita();
 	}
 
+	/** O projecto activo mudou: começar de novo. */
+	async mudarProjecto(): Promise<void> {
+		this.fonte = "";
+		this.sel.clear();
+		this.pesquisa = "";
+		this.escolhido = null;
+		this.colapsadas.clear();
+		this.aba = "registos";
+		await this.recarregar();
+	}
+
 	private desenharTopo(): void {
 		const t = this.elTopo;
 		t.empty();
@@ -139,16 +207,31 @@ export class VistaUniQda extends ItemView {
 		sp.value = this.plugin.definicoes.activo;
 		sp.onchange = async () => {
 			await this.plugin.definirActivo(sp.value);
-			this.sel.clear();
-			this.pesquisa = "";
-			this.escolhido = null;
-			this.colapsadas.clear();
-			this.aba = "registos";
-			await this.recarregar();
+			await this.mudarProjecto();
 		};
 
 		const resumo = t.createSpan({ cls: "uq-resumo" });
 		resumo.setText(this.textoResumo());
+		const bCod = t.createEl("button", { text: "✎ Codificar" });
+		bCod.setAttr("title", "Abrir a vista de codificação (documentos, códigos e segmentos)");
+		bCod.onclick = () => void this.plugin.abrirCodificar();
+
+		const cods = this.base?.esquema.codificadores.filter((c) => this.base!.propostas.get(c.id)?.size) ?? [];
+		if (this.cego) t.createSpan({ cls: "uq-aviso", text: `Às cegas, como «${this.base!.esquema.codificadores.find((c) => c.id === this.cego)!.nome}»: só se vê esta codificação` });
+		else if (cods.length) {
+			const lab = t.createEl("label", { cls: "uq-soma" });
+			lab.createSpan({ text: "Códigos de " });
+			const s = lab.createEl("select", { cls: "uq-fonte" });
+			s.createEl("option", { value: "", text: this.base!.registos.some((r) => r.texto === undefined) ? "tabelas de dados" : "(documentos, sem códigos)" });
+			for (const c of cods) s.createEl("option", { value: c.id, text: `${c.nome} (${this.base!.propostas.get(c.id)!.size} de ${this.base!.registos.length})` });
+			s.value = this.fonte;
+			s.setAttr("title", "De onde vêm os códigos dos registos, gráficos e matrizes. Com um codificador, contam só as unidades que ele codificou.");
+			s.onchange = () => {
+				this.fonte = s.value;
+				this.sel.clear();
+				void this.recarregar();
+			};
+		}
 
 		const pesq = t.createEl("input", { type: "search", placeholder: "Pesquisar nos campos de texto…", cls: "uq-pesq" });
 		pesq.value = this.pesquisa;
@@ -190,6 +273,10 @@ export class VistaUniQda extends ItemView {
 				await this.recarregar();
 			}).open();
 		};
+
+		const mais = t.createEl("button", { cls: "uq-mais", text: "Mais ▾" });
+		mais.setAttr("title", "Trocar com outros programas, projecto de exemplo e ajuda");
+		mais.onclick = (ev) => this.plugin.menuProjecto(ev);
 
 		const caixa = t.createDiv({ cls: "uq-fichas" });
 		for (const f of this.fac) {
@@ -299,11 +386,19 @@ export class VistaUniQda extends ItemView {
 		const codigos = p0 ? camposDeCodigo(p0).filter((o) => o.id !== CASO) : [];
 		if (temTempo && codigos.length) abas.push(["continuidade", "Continuidade"], ["composicao", "Composição"]);
 		if (p0?.esquema.campos.some((c) => c.papel === "relacao")) abas.push(["rede", "Rede"]);
-		if (codigos.length) abas.push(["matriz", "Matriz"]);
+		if (codigos.length) abas.push(["matriz", "Matriz"], ["pesquisa", "Pesquisa"], ["quadro", "Quadro"]);
+		if (p0?.registos.length || this.base?.registos.length) abas.push(["palavras", "Palavras"]);
+		if (p0) abas.push(["memorandos", "Memorandos"]);
+		if (this.base && !this.cego) {
+			const com = this.base.esquema.codificadores.filter((c) => this.base!.propostas.get(c.id)?.size);
+			if (com.length >= 2) abas.push(["acordo", "Acordo"]);
+			if (idFinal(this.base) && com.some((c) => c.papel !== "final")) abas.push(["revisao", "Revisão"]);
+		}
 		abas.push(["validacao", `Validação (${nErr} erros, ${nProb - nErr} avisos)`], ["projecto", "Definir projecto"]);
 		if (!abas.some(([id]) => id === this.aba)) this.aba = "registos";
 		for (const [id, rot] of abas) {
 			const b = barra.createEl("button", { text: rot, cls: "uq-aba" + (this.aba === id ? " uq-aba-activa" : "") });
+			b.setAttr("aria-pressed", String(this.aba === id));
 			b.onclick = () => {
 				this.aba = id;
 				this.desenharCentro();
@@ -315,7 +410,7 @@ export class VistaUniQda extends ItemView {
 				e.createDiv({ cls: "uq-nota", text: "Ainda não há projectos. Usa «Novo projecto» no topo." });
 				return;
 			}
-			void new EditorProjecto(e.createDiv(), this.plugin, pasta, this.proj, async () => {
+			void new EditorProjecto(e.createDiv(), this.plugin, pasta, this.base, async () => {
 				await this.recarregar();
 			}).abrir();
 			return;
@@ -325,8 +420,39 @@ export class VistaUniQda extends ItemView {
 			return;
 		}
 		if (this.aba === "validacao") return this.desenharValidacao(e);
+		if (this.aba === "acordo") {
+			const proj = this.base!;
+			return desenharAcordo(e, proj, this.corpus().textos, this.acordo, () => this.desenharCentro(), async (texto) => {
+				const pasta = junta(proj.pasta, proj.esquema.revisao?.pasta ?? "_revisao");
+				const f = junta(pasta, `acordo_${new Date().toISOString().slice(0, 10)}.md`);
+				await this.plugin.escreverFicheiro(f, texto);
+				await this.abrirFicheiro(f);
+			});
+		}
+		if (this.aba === "revisao") return desenharRevisao(e, this.corpus(), idFinal(this.base!)!, this.recusas, this.rev, () => this.desenharCentro(), (g, cods) => void this.plugin.abrirProposta(g.unidade, g.chave, cods));
 		if (["continuidade", "composicao", "rede", "matriz"].includes(this.aba)) return this.desenharGrafico(e);
+		if (["pesquisa", "palavras", "quadro", "memorandos"].includes(this.aba)) return this.desenharAnalise(e);
 		this.desenharRegistos(e);
+	}
+
+	private desenharAnalise(e: HTMLElement): void {
+		const x: Contexto = { c: this.corpus(), comPassagens: !!this.fonte, host: this.plugin, st: this.an, redesenhar: () => this.desenharCentro() };
+		const comCodigo = this.fac.filter((f) => this.campo(f.id)?.papel === "codigo" && this.sel.get(f.id)?.size);
+		if (this.aba !== "memorandos" && comCodigo.length) e.createDiv({ cls: "uq-aviso", text: `Os filtros por código da esquerda (${comCodigo.map((f) => f.titulo).join(", ")}) não se aplicam aqui; os de caso e de data, sim.` });
+		if (this.aba === "pesquisa") desenharPesquisa(e, x);
+		else if (this.aba === "palavras") desenharPalavras(e, x);
+		else if (this.aba === "quadro") desenharQuadro(e, x, this.resumos);
+		else desenharMemorandos(e, x, this.memos);
+	}
+
+	/** Botões de exportação de um gráfico: imagem e dados. */
+	private exportarGrafico(pai: HTMLElement, el: HTMLElement, nome: string, linhas: () => Celula[][]): void {
+		botoesExportar(pai, [
+			["PNG", async () => this.plugin.exportar(nome, "png", await paraPng(el))],
+			["SVG", () => this.plugin.exportar(nome, "svg", paraSvg(el).svg)],
+			["CSV", () => this.plugin.exportar(nome, "csv", paraCsv(linhas()))],
+			["Markdown", () => this.plugin.exportar(nome, "md", `# ${nome}\n\n${paraTabelaMd(linhas())}\n`)],
+		]);
 	}
 
 	private colunasTabela(): { id: string; rotulo: string; valor: (r: Registo) => string }[] {
@@ -353,6 +479,11 @@ export class VistaUniQda extends ItemView {
 			e.createDiv({ cls: "uq-nota", text: "Nenhum registo com estes filtros." });
 			return;
 		}
+		const linhas = (): Celula[][] => [["Ficheiro", "Linha", ...cols.map((c) => c.rotulo)], ...lista.map((r) => [r.ficheiro, r.linha, ...cols.map((c) => c.valor(r))])];
+		botoesExportar(e, [
+			["CSV", () => this.plugin.exportar("registos", "csv", paraCsv(linhas()))],
+			["Markdown", () => this.plugin.exportar("registos", "md", `# Registos\n\n${paraTabelaMd(linhas())}\n`)],
+		]);
 		const tab = e.createEl("table", { cls: "uq-tab" });
 		const cab = tab.createEl("thead").createEl("tr");
 		for (const c of cols) {
@@ -428,6 +559,18 @@ export class VistaUniQda extends ItemView {
 		}
 	}
 
+	private escolhaModo(pai: HTMLElement, opcoes: [string, string][], valor: string, aoMudar: (v: string) => void): void {
+		const caixa = pai.createDiv({ cls: "uq-g-escolha" });
+		caixa.createSpan({ text: "Valores: " });
+		const s = caixa.createEl("select", { cls: "uq-g-modo" });
+		for (const [v, t] of opcoes) s.createEl("option", { value: v, text: t });
+		s.value = valor;
+		s.onchange = () => {
+			aoMudar(s.value);
+			this.desenharCentro();
+		};
+	}
+
 	/** Vai para os registos com os filtros indicados (um valor por faceta). */
 	private irPara(filtros: [string, string][]): void {
 		for (const [id, valor] of filtros) this.sel.set(id, new Set([valor]));
@@ -451,19 +594,60 @@ export class VistaUniQda extends ItemView {
 		if (this.aba === "continuidade") {
 			this.escolha(barra, "Linhas:", this.cont, cods, redesenha);
 			const c = continuidade(p, regs, this.cont.campo, this.cont.nivel, w);
-			desenharContinuidade(e.createDiv(), c.periodos, c.casos, (k) => rotuloChave(p, this.cont.campo, k), (caso, k, per) => this.irPara([[CASO, caso], [this.cont.campo, k], [tempo, per]]));
+			const g = e.createDiv();
+			this.exportarGrafico(barra, g, "continuidade", () => [["Caso", "Código", "Período", "Peso"], ...c.casos.flatMap((m) => m.chaves.flatMap((k) => c.periodos.filter((d) => m.celulas[k]?.[d]).map((d): Celula[] => [m.caso, rotuloChave(p, this.cont.campo, k), d.replace(/s$/, ""), m.celulas[k][d]])))]);
+			desenharContinuidade(g, c.periodos, c.casos, (k) => rotuloChave(p, this.cont.campo, k), (caso, k, per) => this.irPara([[CASO, caso], [this.cont.campo, k], [tempo, per]]));
 		} else if (this.aba === "composicao") {
 			this.escolha(barra, "Cores:", this.comp, cods, redesenha);
+			this.escolhaModo(barra, [["n", "contagem"], ["pct", "percentagem"]], this.compRelativo ? "pct" : "n", (v) => (this.compRelativo = v === "pct"));
 			const c = composicao(p, regs, this.comp.campo, this.comp.nivel, w);
-			desenharComposicao(e.createDiv(), c.periodos, c.chaves, c.casos, (k) => rotuloChave(p, this.comp.campo, k), (caso, per, k) => this.irPara([[CASO, caso], [tempo, per], [this.comp.campo, k]]));
+			const g = e.createDiv();
+			this.exportarGrafico(barra, g, "composição", () => [["Caso", "Período", "Código", "Peso"], ...c.casos.flatMap((m) => c.periodos.flatMap((d) => c.chaves.filter((k) => m.celulas[d]?.[k]).map((k): Celula[] => [m.caso, d.replace(/s$/, ""), rotuloChave(p, this.comp.campo, k), m.celulas[d][k]])))]);
+			desenharComposicao(g, c.periodos, c.chaves, c.casos, (k) => rotuloChave(p, this.comp.campo, k), (caso, per, k) => this.irPara([[CASO, caso], [tempo, per], [this.comp.campo, k]]), this.compRelativo);
 		} else if (this.aba === "rede") {
 			const r = rede(regs, relacao, w);
-			desenharRede(e.createDiv(), r.nos, r.arestas, (de, para, nat) => this.irPara([[CASO, para], [relacao, `${de}:${nat}`]]));
+			const g = e.createDiv();
+			this.exportarGrafico(barra, g, "rede", () => [["De", "Para", "Natureza", "Peso", "Linhas"], ...r.arestas.map((a): Celula[] => [a.de, a.para, a.natureza, a.peso, a.linhas])]);
+			desenharRede(g, r.nos, r.arestas, (de, para, nat) => this.irPara([[CASO, para], [relacao, `${de}:${nat}`]]));
 		} else {
-			this.escolha(barra, "Linhas:", this.matL, todos, redesenha);
-			this.escolha(barra, "Colunas:", this.matC, todos, redesenha);
+			const sobre = this.matSobre && !!this.fonte;
+			if (this.fonte) {
+				const cx = barra.createDiv({ cls: "uq-g-escolha" });
+				cx.createSpan({ text: "Conta: " });
+				const s = cx.createEl("select", { cls: "uq-g-conta" });
+				s.createEl("option", { value: "", text: p.esquema.documentos.length ? "passagens com os dois códigos" : "unidades com os dois códigos" });
+				s.createEl("option", { value: "sobre", text: "passagens que se sobrepõem" });
+				s.value = sobre ? "sobre" : "";
+				s.onchange = () => {
+					this.matSobre = s.value === "sobre";
+					// a sobreposição é entre códigos; o caso não serve de linha
+					if (this.matSobre) for (const [x, outro] of [[this.matL, this.matC], [this.matC, this.matL]]) if (x.campo === CASO) Object.assign(x, { campo: (cods.find((c) => c.id !== outro.campo) ?? cods[0]).id, nivel: "principal" });
+					this.desenharCentro();
+				};
+			}
+			this.escolha(barra, "Linhas:", this.matL, sobre ? cods : todos, redesenha);
+			this.escolha(barra, "Colunas:", this.matC, sobre ? cods : todos, redesenha);
+			this.escolhaModo(barra, [["contagem", "contagem"], ["linha", "% da linha"], ["coluna", "% da coluna"]], this.matModo, (v) => (this.matModo = v as ModoMatriz));
+			const [rL, rC] = [(k: string) => rotuloChave(p, this.matL.campo, k), (k: string) => rotuloChave(p, this.matC.campo, k)];
+			const g = e.createDiv();
+			if (sobre) {
+				const { m, inteiras } = sobreposicao(this.corpus(), this.matL.campo, this.matL.nivel, this.matC.campo, this.matC.nivel, this.matModo);
+				if (!m.linhas.length) {
+					g.createDiv({ cls: "uq-nota", text: "Nenhuma passagem destes dois campos tem texto em comum, com estes filtros." + (inteiras ? ` ${inteiras} códigos estão postos na unidade inteira e não contam aqui.` : "") });
+					return;
+				}
+				this.exportarGrafico(barra, g, "sobreposição", () => linhasMatriz(m, rL, rC, this.matModo));
+				const nota = this.matModo === "contagem" ? "Cada célula é o número de pares de passagens dos dois códigos que têm texto em comum. Clica para as ver." : `Cada célula é a percentagem das passagens da ${this.matModo} que têm texto em comum com alguma do outro código. O N é o total de passagens da ${this.matModo}.`;
+				desenharMatriz(g, m, rL, rC, (l, c) => {
+					this.an.consulta = { codigos: [chaveCod(this.matL.campo, l)], condicoes: [{ nao: false, relacao: "sobreposto", codigos: [chaveCod(this.matC.campo, c)] }], texto: "", palavras: 50 };
+					this.aba = "pesquisa";
+					this.desenharCentro();
+				}, this.matModo, nota + (inteiras ? ` Ficam de fora ${inteiras} códigos postos na unidade inteira.` : ""));
+				return;
+			}
 			const m = matriz(p, regs, this.matL.campo, this.matL.nivel, this.matC.campo, this.matC.nivel, w);
-			desenharMatriz(e.createDiv(), m, (k) => rotuloChave(p, this.matL.campo, k), (k) => rotuloChave(p, this.matC.campo, k), (l, c) => this.irPara([[this.matL.campo, l], [this.matC.campo, c]]));
+			if (m.linhas.length && m.colunas.length) this.exportarGrafico(barra, g, "matriz", () => linhasMatriz(m, rL, rC, this.matModo));
+			desenharMatriz(g, m, rL, rC, (l, c) => this.irPara([[this.matL.campo, l], [this.matC.campo, c]]), this.matModo);
 		}
 	}
 
@@ -511,7 +695,7 @@ export class VistaUniQda extends ItemView {
 				this.ligacoes(dd, v);
 			} else dd.setText(v);
 		}
-		e.createDiv({ cls: "uq-botoes" }).createEl("button", { text: "Abrir a linha na tabela" }).onclick = () => void this.abrirFicheiro(r.ficheiro, r.linha);
+		e.createDiv({ cls: "uq-botoes" }).createEl("button", { text: r.passagem || r.texto !== undefined ? "Abrir na nota" : "Abrir a linha na tabela" }).onclick = () => void this.abrirFicheiro(r.ficheiro, r.linha);
 	}
 
 	private ligacoes(dd: HTMLElement, texto: string): void {

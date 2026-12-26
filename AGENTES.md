@@ -4,7 +4,7 @@ Lê este ficheiro inteiro antes de criar ou alterar ficheiros de um projecto Uni
 
 ## 1. O que é
 
-O UniQDA lê projectos de análise qualitativa guardados como notas Markdown. Um projecto é uma pasta com um esquema, livros de códigos e tabelas de registos. O plugin mostra os registos, filtra-os pelos códigos e valida-os. Não escreve nos ficheiros: quem codifica és tu (ou o investigador), editando as tabelas.
+O UniQDA lê projectos de análise qualitativa guardados como notas Markdown. Um projecto é uma pasta com um esquema, livros de códigos e tabelas de registos. O plugin mostra os registos, filtra-os pelos códigos e valida-os. O investigador codifica na vista «Codificar», que escreve em `_codificadores/<id>.md` (o codificador com `papel: final`) e nos livros; as tabelas de dados só mudam quando ele manda sincronizar.
 
 Um **registo** é uma linha de uma tabela: uma actividade, uma citação, uma unidade de registo de uma entrevista. Um **caso** é a unidade a que os registos pertencem (uma colectividade, um entrevistado, um jornal). Um **código** é um valor de um livro de códigos, com nome, pai e definição.
 
@@ -15,6 +15,7 @@ Um **registo** é uma linha de uma tabela: uma actividade, uma citação, uma un
   _projecto.md          esquema (obrigatório)
   _codigos/<livro>.md   um livro de códigos por campo do tipo codigo
   dados/*.md            tabelas de registos (a pasta pode ser outra, ver `dados`)
+  _codificadores/*.md   opcional: segmentos codificados, um ficheiro por codificador
 ```
 
 Um projecto encontra-se pela existência de `_projecto.md`. A pasta pode estar em qualquer sítio do vault.
@@ -26,7 +27,14 @@ Corre-os a partir de qualquer pasta do vault (a raiz é a primeira pasta ascende
 ```
 node <vault>/.obsidian/plugins/uniqda/scripts/uniqda.cjs novo <pasta> --nome "Nome"
 node <vault>/.obsidian/plugins/uniqda/scripts/uniqda.cjs validar <pasta> [--json]
+node <vault>/.obsidian/plugins/uniqda/scripts/uniqda.cjs importar-codigos <pasta> --de <ficheiro> [--conjunto N --livro <id>] [--gravar]
+node <vault>/.obsidian/plugins/uniqda/scripts/uniqda.cjs codigo <pasta> --livro <id> (--renomear A --para B | --mover A --para <pai|topo> | --fundir A --em B) [--gravar]
+node <vault>/.obsidian/plugins/uniqda/scripts/uniqda.cjs sugerir <pasta> --modelo gemini|opus (--unidades a,b | --amostra N) [--campos a,b] [--gravar]
+node <vault>/.obsidian/plugins/uniqda/scripts/uniqda.cjs exportar <pasta> --para <ficheiro.qdpx|.qdc> [--codificadores a,b]
+node <vault>/.obsidian/plugins/uniqda/scripts/uniqda.cjs importar-projecto <pasta-nova> --de <ficheiro.qdpx> [--minha <utilizador>] [--um-livro]
 ```
+
+- `importar-codigos`, `codigo` e `sugerir` só ensaiam sem `--gravar`. `importar-projecto` cria sempre uma pasta nova. O QDPX leva os textos inteiros: não o entregues a ninguém sem ordem do investigador. `sugerir --gravar` envia os textos ao modelo pela conta do investigador e gasta a quota dele: corre-o só a pedido.
 
 - `novo` cria `_projecto.md`, `_codigos/temas.md` e `dados/exemplo.md`, prontos a validar. Não escreve por cima de um projecto existente.
 - `validar` lê tudo e imprime o resumo, os erros e os avisos. A saída é 1 se houver erros e 0 se não houver. Com `--json` devolve `{resumo, erros, avisos, problemas[]}`, em que cada problema tem `gravidade`, `ficheiro`, `linha`, `campo` e `mensagem`.
@@ -46,6 +54,7 @@ dados: dados                    # pasta das tabelas, relativa à do projecto (".
 recursivo: false                # true para ler também as subpastas de `dados`
 ficheiros: ^[A-Z0-9]+$          # opcional: regex sobre o nome do ficheiro, sem .md
 tempo_resolucao: decada         # ano | decada | seculo
+so_folhas: false                # false admite aplicar códigos com subcódigos; por omissão só se aplicam os finais
 campos:
   - id: caso                    # minúsculas, dígitos e _, começa por letra; único
     nome: Entrevistado          # nome para mostrar; é também um cabeçalho aceite
@@ -97,7 +106,9 @@ Um ficheiro por campo `codigo`, em `_codigos/<livro>.md`, com uma tabela:
 | A1 | Missa cantada | A | Definição de A1. |
 ```
 
-- `Código` é único em todo o livro e curto, sem espaços. `Pai` está vazio ou `—` nos códigos de topo.
+- `Código` é único em todo o livro, sem `|` nem `;`. `Pai` está vazio ou `—` nos códigos de topo.
+- **Caminhos `PAI:FILHO`.** Um código escrito `XYZ:ABC`, sem `Pai`, é subcódigo de `XYZ` (e `XYZ:ABC:D` de `XYZ:ABC`). Um pai que o livro não tenha é criado, com aviso. Nos livros com coluna `Pai`, `B:B1` nas codificações e nas tabelas vale o mesmo que `B1`.
+- Colunas que acrescentes ao livro (`Exemplo`, `Notas`) conservam-se.
 - Um registo codificado com `A1` conta também em `A`. Nunca codifiques o mesmo registo no pai e no filho.
 - Escreve a `Descrição` antes de codificar: o que o código inclui, o que exclui e um exemplo. Sem definição, o código muda de sentido ao longo da codificação.
 - Os códigos de um mesmo nível devem ser mutuamente exclusivos, e o conjunto deve esgotar o campo. Usa um código residual (`ZZ Outro`) só com definição e com o compromisso de o rever.
@@ -111,6 +122,16 @@ Um ficheiro por campo `codigo`, em `_codigos/<livro>.md`, com uma tabela:
 - Os códigos escrevem-se exactamente como no livro (maiúsculas incluídas). O realce `` `A1` `` ou o negrito à volta do código são aceites.
 - Os excertos de fonte copiam-se tal como estão, entre aspas, e a fonte vai na coluna do papel `fonte` com ligação à nota da fonte. Não parafraseies o que o campo `texto` declara como citação.
 - Um ficheiro por caso é o mais simples (`dados/SFF.md`, `dados/Entrevista_03.md`), mas também podes ter várias tabelas por ficheiro.
+
+## 6b. Codificações (`_codificadores/<id>.md`)
+
+Uma tabela com `Unidade | Campo | Código | Citação | Motivo`, uma linha por código e passagem. `—` em `Código` quer dizer «codificado, sem códigos»; `—` em `Citação`, unidade inteira. Os segmentos marcados no plugin trazem também `Início | Fim | Antes | Depois`: a posição no texto da unidade e o texto vizinho, que distinguem passagens repetidas e religam o segmento se o texto mudar. Não inventes estas quatro colunas: deixa-as com `—` e o plugin procura a citação.
+
+- Nunca edites o ficheiro do codificador `final` sem o investigador pedir. O plugin junta alterações feitas por fora linha a linha.
+- Uma linha que aponta para unidade, campo ou código inexistente dá erro, mas fica no ficheiro.
+- `sugestoes-gemini.md` e `sugestoes-opus.md` são propostas pedidas no plugin ou com `uniqda sugerir`. Só crescem: nunca lhes apagues nem corrijas linhas. `Leitura: inteira` numa linha sem código diz que o modelo leu a unidade até ao fim nesse campo; sem ela, a leitura é parcial e não entra no acordo.
+- As propostas que o investigador recusou estão em `_revisao/recusas.md`, escrito pelo plugin. Não aceites nem recuses propostas por ele.
+- Cada pessoa com `tipo: humano` e `papel: decide` codifica às cegas no seu ficheiro. Se codificares como mais um codificador, não abras os ficheiros dos outros.
 
 ## 7. Como criar um projecto novo
 
@@ -148,13 +169,15 @@ A vista tem separadores que se geram do esquema, por papel de campo, e só apare
 - **Continuidade** (precisa de um campo `tempo` e de um `codigo`): mapa de calor código × período, um por caso, com as lacunas em branco.
 - **Composição** (idem): barras por período, empilhadas pelos códigos de um campo.
 - **Rede** (precisa de um campo `relacao`): setas entre casos.
-- **Matriz** (precisa de um campo `codigo`): cruza dois campos, ou o caso com um campo.
+- **Matriz** (precisa de um campo `codigo`): cruza dois campos, ou o caso com um campo. Com um codificador escolhido, conta também passagens que se sobrepõem.
+- **Pesquisa, Quadro, Palavras e Memorandos**: análise das passagens; tudo se exporta para `_exportacoes/`.
+- **Acordo** (dois ou mais codificadores): por passagem e por unidade. **Revisão**: propostas que o investigador ainda não decidiu.
 
 Em cada uma escolhe-se o campo e o nível (principal é o código de topo, detalhado é o código próprio). Um clique numa célula, barra ou seta leva aos registos. Por isso, para um projecto ter bons gráficos: marca um campo `tempo`, usa livros de códigos com hierarquia (o nível principal agrupa pelo código de topo) e escreve as relações como `CASO:natureza`.
 
 ## 10c. O que o plugin ainda não faz
 
-Não codifica directamente sobre o texto de um documento, não renomeia códigos nas tabelas, não insere vistas em notas (blocos), não calcula indicadores de diversidade nem coocorrências entre códigos, e não exporta CSV.
+Não insere vistas em notas (blocos), não calcula indicadores de diversidade e não importa Word nem legendas. De um QDPX não importa imagens, som, vídeo nem áreas de PDF.
 
 ## 11. Exemplo mínimo
 
